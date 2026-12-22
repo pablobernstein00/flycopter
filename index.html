@@ -159,6 +159,7 @@ button.fila:hover{background:var(--surface-2)}
 .ver-q{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;min-height:22px;color:var(--ink-2)}
 .ver-q span{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700}
 .ver-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.asig{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:5px 8px;min-height:34px;font-size:13px;font-weight:700;max-width:100%}
 .quienes{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .quien-r{display:flex;align-items:center;gap:8px;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
 .quien-r:first-child{border-top:0}
@@ -363,9 +364,9 @@ fieldset{border:0;padding:0;margin:0}
 <dialog id="dlgLugar" aria-labelledby="dlgLugarT">
   <form id="fLugar" novalidate>
     <h2 id="dlgLugarT">Elige tu lugar</h2>
-    <p class="sub">Es solo la primera vez. Somos 8 socios: toma un lugar libre y escribe tu nombre, así tus reservas quedan a tu nombre y con tu color.</p>
-    <div class="campo"><label for="g-lugar">Lugar libre</label><select id="g-lugar"></select></div>
-    <div class="campo"><label for="g-nombre">Tu nombre</label><input id="g-nombre" maxlength="40" autocomplete="given-name"></div>
+    <p class="sub">Es solo la primera vez. Busca tu nombre en la lista; si no está, toma un lugar libre. Así tus reservas quedan a tu nombre y con tu color.</p>
+    <div class="campo"><label for="g-lugar">¿Quién eres?</label><select id="g-lugar"></select></div>
+    <div class="campo"><label for="g-nombre">Tu nombre, como quieres que aparezca</label><input id="g-nombre" maxlength="40" autocomplete="given-name"></div>
     <div id="g-claveW" style="display:contents">
       <p class="sub">Cambia la contraseña que te mandaron por una tuya. Desde ahora entras con esta.</p>
       <div class="campo"><label for="g-clave">Contraseña nueva (8 caracteres o más)</label><input id="g-clave" type="password" autocomplete="new-password"></div>
@@ -545,7 +546,7 @@ const GRAV = {
 /* ---------- Estado ---------- */
 const S = {
   ruta: "inicio", yo: null, mes: hoy().slice(0, 7), filtroNov: "abiertas", periodo: "anio", edit: {},
-  sesion: null, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
+  sesion: null, admin: false, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
   data: { socios: new Map(), reservas: new Map(), novedades: new Map(), vencimientos: new Map() }
 };
 let sb = null, fotosPend = [], fotosGuardadas = [];
@@ -627,6 +628,7 @@ async function cargarYa() {
     S.data.vencimientos = new Map(d.data.map(r => [r.id, DE_FILA.vencimientos(r)]));
     const mio = a.data.find(r => r.user_id === S.sesion.user.id);
     S.yo = mio ? "s" + mio.n : null;
+    S.admin = !!(mio && mio.admin === true);
     S.estado = "ok"; S.errorTxt = ""; render();
     firmarFotos();
     if (!S.yo && !document.querySelector("dialog[open]")) abrirLugar();
@@ -679,7 +681,7 @@ function filaReserva(r) {
   return `<button class="fila" type="button" data-act="editar-reserva" data-id="${esc(r.id)}">
     <span class="fecha-b" style="${cs(s)}"><b>${+r.ini.slice(8, 10)}</b><span>${MESES[+r.ini.slice(5, 7) - 1]}</span></span>
     <span><span class="quien">${esc(s.nombre)} ${r.socio === S.yo ? '<span class="tag mia">Tuya</span>' : ""}</span>
-      <span class="cuando">${esc(fRango(r))}${r.motivo && r.tipo !== "verano" ? " · " + esc(r.motivo) : ""}</span></span>
+      <span class="cuando">${esc(fRango(r))}${r.motivo && r.motivo !== "Semana de verano" ? " · " + esc(r.motivo) : ""}</span></span>
     <span class="dur">${fDur(horasEntre(r.ini, r.fin))}</span></button>`;
 }
 function pill(e) { return `<span class="pill ${e.k}">${ICO[e.k]}<b>${esc(e.t)}</b></span>`; }
@@ -757,10 +759,12 @@ function vVerano() {
       return `<span class="${s ? "oc" : ""} ${fuera ? "fuera" : ""}" ${s ? `style="${cs(s)}"` : ""} data-tip="${esc(fFecha(f) + ": " + quien)}"><small>${DIAS[k][0]}</small>${+f.slice(8)}</span>`; }).join("");
     const otros = [...new Set(w.l.filter(r => r.tipo !== "verano").map(r => r.socio))].map(socio);
     let quien, acc = "";
-    if (due) { quien = `<span><i class="punto" style="${cs(due)}"></i>${esc(due.nombre)}</span>${mia ? '<span class="tag mia" style="align-self:center">Tu semana</span>' : ""}`;
-      if (mia) acc = `<button class="btn chico peligro" type="button" data-act="soltar-semana" data-id="${esc(w.duena.id)}">Soltar mi semana</button>`; }
+    const asignar = S.admin ? `<select class="asig" data-dia="${w.l0}" aria-label="Asignar la semana del ${esc(rangoDias(w.l0, w.l6))} a un socio"><option value="">Asignar a…</option>${ss.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join("")}</select>` : "";
+    if (due) { const dest = w.duena.motivo && w.duena.motivo !== "Semana de verano" ? w.duena.motivo : "";
+      quien = `<span><i class="punto" style="${cs(due)}"></i>${esc(due.nombre)}</span>${dest ? esc(dest) : ""}${mia ? '<span class="tag mia" style="align-self:center">Tu semana</span>' : ""}`;
+      if (mia || S.admin) acc = `<button class="btn chico peligro" type="button" data-act="soltar-semana" data-id="${esc(w.duena.id)}">${mia ? "Soltar mi semana" : "Quitar a " + esc(due.nombre)}</button>`; }
     else if (otros.length) quien = `Con reservas por hora de ${otros.map(s => `<span><i class="punto" style="${cs(s)}"></i>${esc(s.nombre)}</span>`).join("")}`;
-    else { quien = "Libre"; acc = `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Marcar como mía</button>`; }
+    else { quien = "Libre"; acc = `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Marcar como mía</button>${asignar}`; }
     return `<div class="ver-s ${mia ? "mia" : ""}" ${due ? `style="${cs(due)}"` : ""}>
       <div class="ver-h"><b>${rangoDias(w.l0, w.l6)}</b><span class="tag">Semana ${w.i}</span></div>
       <div class="ver-d">${dias}</div><div class="ver-q">${quien}</div>${acc ? `<div class="ver-a">${acc}</div>` : ""}</div>`; }).join("");
@@ -832,7 +836,7 @@ function vDatos() {
   </div>
   <div class="grid g2">
     <section class="card"><div class="card-h"><h2>Socios</h2><span class="sub">Somos 8</span></div>
-      <div class="socios-l">${ss.map(s => `<div class="socio-r"><i class="punto" style="${cs(s)}"></i><span class="nm">${esc(s.nombre)}</span>${s.id === S.yo ? '<span class="tag mia">Tú</span><button class="link" type="button" data-act="renombrar-yo" style="font-size:13px;font-weight:400">Cambiar nombre</button>' : s.libre ? '<span class="sub">sin usuario todavía</span>' : ""}</div>`).join("")}</div></section>
+      <div class="socios-l">${ss.map(s => `<div class="socio-r"><i class="punto" style="${cs(s)}"></i><span class="nm">${esc(s.nombre)}</span>${s.id === S.yo ? '<span class="tag mia">Tú</span>' : s.libre ? '<span class="sub">aún no entra</span>' : ""}${s.id === S.yo || S.admin ? `<button class="link" type="button" data-act="renombrar" data-id="${s.id}" style="font-size:13px;font-weight:400">Cambiar nombre</button>` : ""}</div>`).join("")}</div></section>
     <section class="card"><div class="card-h"><h2>Ficha del CC-AIA</h2></div>
       <dl class="ficha" style="margin:0">
         <div><dt>Modelo</dt><dd>Robinson R44 Raven II</dd></div>
@@ -870,7 +874,7 @@ const cerrar = id => { const d = $("#" + id); if (d.open) d.close(); };
 function toast(t) { const e = $("#toast"); e.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => e.textContent = "", 4500); }
 function pintarCuenta() {
   const yo = S.yo ? socio(S.yo) : null;
-  $("#cuentaInfo").innerHTML = `<div class="socio-r"><i class="punto" style="${yo ? cs(yo) : ""}"></i><span class="nm">${esc(yo ? yo.nombre : "Sin lugar todavía")}</span></div><p class="sub" style="margin-top:8px">${esc(S.sesion && S.sesion.user.email || "")}</p>`;
+  $("#cuentaInfo").innerHTML = `<div class="socio-r"><i class="punto" style="${yo ? cs(yo) : ""}"></i><span class="nm">${esc(yo ? yo.nombre : "Sin lugar todavía")}</span>${S.admin ? '<span class="tag mia">Administrador</span>' : ""}</div><p class="sub" style="margin-top:8px">${esc(S.sesion && S.sesion.user.email || "")}</p>`;
 }
 /* En el primer ingreso se exige cambiar la contraseña inicial. Se anota en el aparato que ya se hizo,
    por si el lugar elegido se lo llevó otro socio y hay que elegir de nuevo. */
@@ -880,7 +884,9 @@ function abrirLugar() {
   $("#g-claveW").hidden = claveLista();
   if (!$("#dlgLugar").open) { $("#g-clave").value = ""; $("#g-clave2").value = ""; }
   const libres = socios().filter(s => s.libre);
-  $("#g-lugar").innerHTML = libres.map(s => `<option value="${s.n}">${esc(s.nombre)}</option>`).join("");
+  const antes = $("#g-lugar").value;
+  $("#g-lugar").innerHTML = `<option value="">Elige…</option>` + libres.map(s => `<option value="${s.n}">${esc(s.nombre)}</option>`).join("");
+  if (libres.some(s => String(s.n) === antes)) $("#g-lugar").value = antes;
   $("#g-err").textContent = libres.length ? "" : "Los 8 lugares ya están tomados. Habla con el administrador.";
   abrir("dlgLugar");
 }
@@ -895,12 +901,13 @@ function pintarOcupado() {
 function abrirReserva(id, pre = {}) {
   const r = id ? S.data.reservas.get(id) : null; S.edit.reserva = id || null;
   if (!r && !S.yo) { abrirLugar(); return; }
-  const mia = !r || r.socio === S.yo || r.socio === "mant", yo = S.yo ? socio(S.yo) : null, sel = $("#r-socio");
+  const mia = !r || r.socio === S.yo || r.socio === "mant" || S.admin, yo = S.yo ? socio(S.yo) : null, sel = $("#r-socio");
   $("#dlgReservaT").textContent = !r ? "Reservar hora" : mia ? "Editar reserva" : "Reserva de " + socio(r.socio).nombre;
   $("#r-ok").textContent = r ? "Guardar cambios" : "Guardar reserva";
   $("#r-ok").hidden = !mia; $("#r-del").hidden = !r || !mia; $("#r-err").textContent = "";
-  sel.innerHTML = mia ? (yo ? `<option value="${yo.id}">${esc(yo.nombre)} (yo)</option>` : "") + `<option value="mant">Mantención (helicóptero no disponible)</option>`
-    : `<option value="${esc(r.socio)}">${esc(socio(r.socio).nombre)}</option>`;
+  sel.innerHTML = !mia ? `<option value="${esc(r.socio)}">${esc(socio(r.socio).nombre)}</option>`
+    : (S.admin ? socios().map(x => `<option value="${x.id}">${esc(x.nombre)}${x.id === S.yo ? " (yo)" : ""}</option>`).join("") : yo ? `<option value="${yo.id}">${esc(yo.nombre)} (yo)</option>` : "")
+      + `<option value="mant">Mantención (helicóptero no disponible)</option>`;
   sel.value = r ? r.socio : yo ? yo.id : "mant";
   ["r-socio", "r-fini", "r-hini", "r-ffin", "r-hfin", "r-motivo", "r-notas"].forEach(k => $("#" + k).disabled = !mia);
   const dia = pre.dia || hoy();
@@ -919,7 +926,7 @@ function abrirNovedad(id) {
   const n = id ? S.data.novedades.get(id) : null; S.edit.novedad = id || null;
   $("#dlgNovedadT").textContent = n ? "Editar reporte" : "Reportar";
   if (!S.yo) { abrirLugar(); return; }
-  $("#v-del").hidden = !n || n.socio !== S.yo; $("#v-err").textContent = "";
+  $("#v-del").hidden = !n || (n.socio !== S.yo && !S.admin); $("#v-err").textContent = "";
   $("#v-titulo").value = n ? n.titulo || "" : ""; $("#v-detalle").value = n ? n.detalle || "" : "";
   $("#v-zona").innerHTML = ZONAS.map(z => `<option>${z}</option>`).join(""); $("#v-zona").value = n && ZONAS.includes(n.zona) ? n.zona : "Otro";
   const g = n && GRAV[n.gravedad] ? n.gravedad : "nota";
@@ -1030,7 +1037,7 @@ $("#fLogin").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
 
 $("#fLugar").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#g-err"), async () => {
   const n = +$("#g-lugar").value, nombre = $("#g-nombre").value.trim();
-  if (!n) falla("No quedan lugares libres. Habla con el administrador.");
+  if (!n) falla(socios().some(x => x.libre) ? "Elige tu nombre en la lista." : "No quedan lugares libres. Habla con el administrador.");
   if (!nombre) falla("Escribe tu nombre.");
   if (!claveLista()) {
     const a = $("#g-clave").value, b = $("#g-clave2").value;
@@ -1058,6 +1065,9 @@ $("#fClave").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
   cerrar("dlgClave"); toast("Contraseña cambiada.");
 }); });
 
+$("#g-lugar").addEventListener("change", ev => { const x = socios().find(q => String(q.n) === ev.target.value);
+  if (x && !/^Socio \d+$/.test(x.nombre)) $("#g-nombre").value = x.nombre; });
+
 $("#v-fotos").addEventListener("change", async ev => {
   const files = [...ev.target.files]; ev.target.value = "";
   for (const f of files) {
@@ -1078,9 +1088,18 @@ async function conDosPasos(btn, fn) {
   btn.dataset.armado = ""; btn.textContent = btn.dataset.txt; btn.disabled = true;
   try { await fn(); } catch (e) { toast(mensajeError(e)); } finally { btn.disabled = false; }
 }
+async function asignarSemana(l0, quien, control) {
+  if (!S.yo) { abrirLugar(); return; }
+  if (control) control.disabled = true;
+  try { await guardarReserva(nuevoId(), { socio: quien, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
+    toast(quien === S.yo ? "Semana marcada a tu nombre." : "Semana asignada a " + socio(quien).nombre + "."); render(); }
+  catch (e) { toast(mensajeError(e)); if (control) control.disabled = false; }
+}
+document.addEventListener("change", ev => { const sel = ev.target.closest && ev.target.closest("select.asig"); if (sel && sel.value && S.admin) asignarSemana(sel.dataset.dia, sel.value, sel); });
 const ACC = {
   quien() { pintarCuenta(); abrir("dlgSocio"); },
   "renombrar-yo"() { if (S.yo) abrirNombre(S.yo); else abrirLugar(); },
+  renombrar(b) { if (S.admin || b.dataset.id === S.yo) abrirNombre(b.dataset.id); },
   clave() { $("#c-nueva").value = ""; $("#c-repite").value = ""; $("#c-err").textContent = ""; abrir("dlgClave"); },
   async salir() { try { await sb.auth.signOut(); } catch {} },
   recargar() { S.estado = "cargando"; render(); cargar(); },
@@ -1090,14 +1109,8 @@ const ACC = {
   "editar-reserva"(b) { abrirReserva(b.dataset.id); },
   "borrar-reserva"(b) { conDosPasos(b, async () => { await borrar("reservas", S.edit.reserva); cerrar("dlgReserva"); toast("Reserva eliminada."); }); },
   mes(b) { const d = +b.dataset.d; if (d === 0) S.mes = hoy().slice(0, 7); else { const [y, m] = S.mes.split("-").map(Number), x = new Date(y, m - 1 + d, 1); S.mes = `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; } render(); },
-  async "marcar-semana"(b) {
-    if (!S.yo) { abrirLugar(); return; }
-    const l0 = b.dataset.dia; b.disabled = true;
-    try { await guardarReserva(nuevoId(), { socio: S.yo, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
-      toast("Semana marcada a tu nombre."); render(); }
-    catch (e) { toast(mensajeError(e)); b.disabled = false; }
-  },
-  "soltar-semana"(b) { conDosPasos(b, async () => { await borrar("reservas", b.dataset.id); toast("Soltaste tu semana."); }); },
+  "marcar-semana"(b) { asignarSemana(b.dataset.dia, S.yo, b); },
+  "soltar-semana"(b) { conDosPasos(b, async () => { await borrar("reservas", b.dataset.id); toast("Semana liberada."); }); },
   "nueva-novedad"() { abrirNovedad(null); },
   "editar-novedad"(b) { abrirNovedad(b.dataset.id); },
   "borrar-novedad"(b) { conDosPasos(b, async () => {
@@ -1145,7 +1158,7 @@ function entrar(sesion) {
   const antes = S.sesion && S.sesion.user.id, ahoraId = sesion && sesion.user ? sesion.user.id : null;
   S.sesion = ahoraId ? sesion : null;
   if (!S.sesion) {
-    S.yo = null; S.estado = "cargando"; S.urls = new Map();
+    S.yo = null; S.admin = false; S.estado = "cargando"; S.urls = new Map();
     for (const k in S.data) S.data[k] = new Map();
     document.querySelectorAll("dialog[open]").forEach(d => d.close());
     render(); return;
