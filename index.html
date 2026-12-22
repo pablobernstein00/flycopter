@@ -183,7 +183,7 @@ button.fila:hover{background:var(--surface-2)}
 .resol{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:14px}
 .nov-acc{display:flex;flex-wrap:wrap;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;min-height:34px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;min-height:34px}
 .chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 
 /* Datos */
@@ -545,7 +545,7 @@ const GRAV = {
 
 /* ---------- Estado ---------- */
 const S = {
-  ruta: "inicio", yo: null, mes: hoy().slice(0, 7), filtroNov: "abiertas", periodo: "anio", edit: {},
+  ruta: "inicio", yo: null, mes: hoy().slice(0, 7), filtroNov: "abiertas", periodo: "todo", edit: {},
   sesion: null, admin: false, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
   data: { socios: new Map(), reservas: new Map(), novedades: new Map(), vencimientos: new Map() }
 };
