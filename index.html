@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flycopter CC-AIA</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#123263">
+<meta name="theme-color" content="#0A1C3D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Flycopter">
@@ -18,9 +18,10 @@
    como regla estructural, matrícula en grotesca extendida como en el botalón, cifras en la
    tipografía de cabina (B612 Mono). La pieza central es el calendario del mes: la página existe
    para saber cuándo está libre el helicóptero. El fondo es el azul del fuselaje; lo que se
-   aprieta primero va en dorado para que se lea sobre el azul. */
+   aprieta primero va en dorado para que se lea sobre el azul. Hay un solo aspecto, igual de día
+   y de noche en todos los aparatos: fondo azul oscuro y tarjetas blancas. */
 :root{
-  --bg:#123263; --bg-top:#1C478A; --on-bg:#FFFFFF; --on-bg-2:#C9D7EC;
+  --bg:#0A1C3D; --bg-top:#102A57; --on-bg:#FFFFFF; --on-bg-2:#C9D7EC;
   --surface:#FFFFFF; --surface-2:#E3EBF3; --ink:#0B1D36; --ink-2:#4A5D78; --line:#CBD7E4;
   --navy:#123263; --on-navy:#FFFFFF; --gold:#C9A24F; --gold-ink:#7A5C1E; --pri:#D0AB58; --on-pri:#0B1D36;
   --ok:#17794F; --warn:#9A6200; --crit:#BF3526;
@@ -30,24 +31,6 @@
   --f-mono:"B612 Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --r:12px;
   color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0A1F45; --bg-top:#11306A; --on-bg:#F1F5FB; --on-bg-2:#B4C5DF; --pri:#D4B26A; --on-pri:#0B1D36;
-    --surface:#0F2038; --surface-2:#172C4D; --ink:#E8EFF8; --ink-2:#A3B4CB; --line:#27406A;
-    --navy:#2A58A6; --on-navy:#FFFFFF; --gold:#D4B26A; --gold-ink:#DDBE7C;
-    --ok:#3CC08A; --warn:#F0B13C; --crit:#FF7A6B;
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0A1F45; --bg-top:#11306A; --on-bg:#F1F5FB; --on-bg-2:#B4C5DF; --pri:#D4B26A; --on-pri:#0B1D36;
-    --surface:#0F2038; --surface-2:#172C4D; --ink:#E8EFF8; --ink-2:#A3B4CB; --line:#27406A;
-  --navy:#2A58A6; --on-navy:#FFFFFF; --gold:#D4B26A; --gold-ink:#DDBE7C;
-  --ok:#3CC08A; --warn:#F0B13C; --crit:#FF7A6B;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -118,8 +101,6 @@ img{max-width:100%}
 .btn.peligro{color:var(--crit)}
 .btn[disabled]{opacity:.55;cursor:default}
 .link{background:none;border:0;padding:0;color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-:root[data-theme="dark"] .link{color:var(--gold-ink)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .link{color:var(--gold-ink)}}
 
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .col-d{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -266,8 +247,8 @@ fieldset{border:0;padding:0;margin:0}
 .dlg-acc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .dlg-acc .izq{margin-right:auto}
 #dlgFoto{width:auto;max-width:calc(100% - 20px);background:#05080d}
-#dlgFoto .dlg{padding:10px;gap:10px;align-items:flex-end}
-#dlgFoto img{display:block;max-height:78vh;border-radius:8px}
+#dlgFoto .dlg{padding:10px;gap:10px;align-items:center}
+#dlgFoto img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px;margin:0 auto}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--surface);color:var(--ink);border:2px solid var(--gold);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:60;max-width:calc(100% - 32px);text-align:center}
 .toast:empty{display:none}
 .tip{position:fixed;z-index:70;pointer-events:none;background:#05080d;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
@@ -385,6 +366,11 @@ fieldset{border:0;padding:0;margin:0}
     <p class="sub">Es solo la primera vez. Somos 8 socios: toma un lugar libre y escribe tu nombre, así tus reservas quedan a tu nombre y con tu color.</p>
     <div class="campo"><label for="g-lugar">Lugar libre</label><select id="g-lugar"></select></div>
     <div class="campo"><label for="g-nombre">Tu nombre</label><input id="g-nombre" maxlength="40" autocomplete="given-name"></div>
+    <div id="g-claveW" style="display:contents">
+      <p class="sub">Cambia la contraseña que te mandaron por una tuya. Desde ahora entras con esta.</p>
+      <div class="campo"><label for="g-clave">Contraseña nueva (8 caracteres o más)</label><input id="g-clave" type="password" autocomplete="new-password"></div>
+      <div class="campo"><label for="g-clave2">Repítela</label><input id="g-clave2" type="password" autocomplete="new-password"></div>
+    </div>
     <p class="err" id="g-err" role="alert"></p>
     <div class="dlg-acc"><button class="btn izq" type="button" data-act="salir">Cerrar sesión</button><button class="btn pri" type="submit">Guardar</button></div>
   </form>
@@ -886,7 +872,13 @@ function pintarCuenta() {
   const yo = S.yo ? socio(S.yo) : null;
   $("#cuentaInfo").innerHTML = `<div class="socio-r"><i class="punto" style="${yo ? cs(yo) : ""}"></i><span class="nm">${esc(yo ? yo.nombre : "Sin lugar todavía")}</span></div><p class="sub" style="margin-top:8px">${esc(S.sesion && S.sesion.user.email || "")}</p>`;
 }
+/* En el primer ingreso se exige cambiar la contraseña inicial. Se anota en el aparato que ya se hizo,
+   por si el lugar elegido se lo llevó otro socio y hay que elegir de nuevo. */
+const claveKey = () => "flycopter.clave." + (S.sesion ? S.sesion.user.id : "");
+const claveLista = () => { try { return localStorage.getItem(claveKey()) === "1"; } catch { return false; } };
 function abrirLugar() {
+  $("#g-claveW").hidden = claveLista();
+  if (!$("#dlgLugar").open) { $("#g-clave").value = ""; $("#g-clave2").value = ""; }
   const libres = socios().filter(s => s.libre);
   $("#g-lugar").innerHTML = libres.map(s => `<option value="${s.n}">${esc(s.nombre)}</option>`).join("");
   $("#g-err").textContent = libres.length ? "" : "Los 8 lugares ya están tomados. Habla con el administrador.";
@@ -1040,6 +1032,17 @@ $("#fLugar").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
   const n = +$("#g-lugar").value, nombre = $("#g-nombre").value.trim();
   if (!n) falla("No quedan lugares libres. Habla con el administrador.");
   if (!nombre) falla("Escribe tu nombre.");
+  if (!claveLista()) {
+    const a = $("#g-clave").value, b = $("#g-clave2").value;
+    if (a.length < 8) falla("Elige una contraseña tuya de al menos 8 caracteres.");
+    if (a !== b) falla("Las dos contraseñas no coinciden.");
+    const r = await sb.auth.updateUser({ password: a });
+    if (r.error) falla(r.error.code === "same_password" || /different from the old/i.test(r.error.message || "") ? "Tiene que ser distinta de la que te mandaron."
+      : r.error.code === "weak_password" ? "Esa contraseña es muy fácil de adivinar. Elige otra."
+      : /fetch|network/i.test(r.error.message || "") ? "No hay conexión. Revisa tu internet e intenta de nuevo." : "No se pudo cambiar la contraseña. Intenta de nuevo.");
+    try { localStorage.setItem(claveKey(), "1"); } catch {}
+    $("#g-claveW").hidden = true; $("#g-clave").value = ""; $("#g-clave2").value = "";
+  }
   const { data, error } = await sb.from("socios").update({ user_id: S.sesion.user.id, nombre }).eq("n", n).is("user_id", null).select();
   if (error) falla(error.code === "23505" ? "Tu usuario ya tiene un lugar. Recarga la página." : mensajeError(error));
   if (!data || !data.length) { await cargar(); abrirLugar(); falla("Ese lugar lo acaba de tomar otro socio. Elige otro."); }
