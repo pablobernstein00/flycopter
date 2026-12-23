@@ -315,7 +315,7 @@ fieldset{border:0;padding:0;margin:0}
     <p class="eyebrow">Robinson R44 Raven II</p>
     <h1>CC-AIA</h1>
     <p class="sub" id="loginTxt">Calendario de los socios de Flycopter. Entra con tu correo y tu contraseña.</p>
-    <form id="fLogin" novalidate>
+    <form id="fLogin" method="post" action="#inicio" novalidate>
       <div class="campo"><label for="l-correo">Correo</label><input id="l-correo" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"></div>
       <div class="campo"><label for="l-clave">Contraseña</label><input id="l-clave" name="password" type="password" autocomplete="current-password"></div>
       <p class="err" id="l-err" role="alert"></p>
@@ -369,6 +369,7 @@ fieldset{border:0;padding:0;margin:0}
     <div class="campo"><label for="g-nombre">Tu nombre, como quieres que aparezca</label><input id="g-nombre" maxlength="40" autocomplete="given-name"></div>
     <div id="g-claveW" style="display:contents">
       <p class="sub">Cambia la contraseña que te mandaron por una tuya. Desde ahora entras con esta.</p>
+      <input id="g-usuario" name="email" type="email" autocomplete="username" hidden>
       <div class="campo"><label for="g-clave">Contraseña nueva (8 caracteres o más)</label><input id="g-clave" type="password" autocomplete="new-password"></div>
       <div class="campo"><label for="g-clave2">Repítela</label><input id="g-clave2" type="password" autocomplete="new-password"></div>
     </div>
@@ -380,6 +381,7 @@ fieldset{border:0;padding:0;margin:0}
 <dialog id="dlgClave" aria-labelledby="dlgClaveT">
   <form id="fClave" novalidate>
     <h2 id="dlgClaveT">Cambiar contraseña</h2>
+    <input id="c-usuario" name="email" type="email" autocomplete="username" hidden>
     <div class="campo"><label for="c-nueva">Contraseña nueva</label><input id="c-nueva" type="password" autocomplete="new-password"></div>
     <div class="campo"><label for="c-repite">Repítela</label><input id="c-repite" type="password" autocomplete="new-password"></div>
     <p class="err" id="c-err" role="alert"></p>
@@ -878,10 +880,19 @@ function pintarCuenta() {
 }
 /* En el primer ingreso se exige cambiar la contraseña inicial. Se anota en el aparato que ya se hizo,
    por si el lugar elegido se lo llevó otro socio y hay que elegir de nuevo. */
+/* Para que el navegador ofrezca guardar (o actualizar) la contraseña. Chrome y Android lo hacen con este
+   aviso directo; Safari se guía por el formulario. La página nunca guarda la contraseña por su cuenta. */
+function recordarClave(correo, clave) {
+  try {
+    if (window.PasswordCredential && navigator.credentials && navigator.credentials.store)
+      navigator.credentials.store(new PasswordCredential({ id: correo, password: clave, name: correo })).catch(() => {});
+  } catch {}
+}
+const miCorreo = () => (S.sesion && S.sesion.user.email) || "";
 const claveKey = () => "flycopter.clave." + (S.sesion ? S.sesion.user.id : "");
 const claveLista = () => { try { return localStorage.getItem(claveKey()) === "1"; } catch { return false; } };
 function abrirLugar() {
-  $("#g-claveW").hidden = claveLista();
+  $("#g-claveW").hidden = claveLista(); $("#g-usuario").value = miCorreo();
   if (!$("#dlgLugar").open) { $("#g-clave").value = ""; $("#g-clave2").value = ""; }
   const libres = socios().filter(s => s.libre);
   const antes = $("#g-lugar").value;
@@ -1032,7 +1043,8 @@ $("#fLogin").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
   const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
   if (error) falla(/invalid login|invalid_credentials/i.test(error.message + " " + (error.code || "")) ? "Correo o contraseña incorrectos."
     : /fetch|network/i.test(error.message) ? "No hay conexión. Revisa tu internet e intenta de nuevo." : "No se pudo entrar. Intenta de nuevo.");
-  $("#l-clave").value = "";
+  recordarClave(correo, clave);
+  try { history.pushState(null, "", "#" + S.ruta); } catch {}
 }); });
 
 $("#fLugar").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#g-err"), async () => {
@@ -1048,6 +1060,7 @@ $("#fLugar").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
       : r.error.code === "weak_password" ? "Esa contraseña es muy fácil de adivinar. Elige otra."
       : /fetch|network/i.test(r.error.message || "") ? "No hay conexión. Revisa tu internet e intenta de nuevo." : "No se pudo cambiar la contraseña. Intenta de nuevo.");
     try { localStorage.setItem(claveKey(), "1"); } catch {}
+    recordarClave(miCorreo(), a);
     $("#g-claveW").hidden = true; $("#g-clave").value = ""; $("#g-clave2").value = "";
   }
   const { data, error } = await sb.from("socios").update({ user_id: S.sesion.user.id, nombre }).eq("n", n).is("user_id", null).select();
@@ -1062,6 +1075,7 @@ $("#fClave").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
   if (a !== b) falla("Las dos contraseñas no coinciden.");
   const { error } = await sb.auth.updateUser({ password: a });
   if (error) falla("No se pudo cambiar la contraseña. Intenta de nuevo.");
+  recordarClave(miCorreo(), a);
   cerrar("dlgClave"); toast("Contraseña cambiada.");
 }); });
 
@@ -1100,7 +1114,7 @@ const ACC = {
   quien() { pintarCuenta(); abrir("dlgSocio"); },
   "renombrar-yo"() { if (S.yo) abrirNombre(S.yo); else abrirLugar(); },
   renombrar(b) { if (S.admin || b.dataset.id === S.yo) abrirNombre(b.dataset.id); },
-  clave() { $("#c-nueva").value = ""; $("#c-repite").value = ""; $("#c-err").textContent = ""; abrir("dlgClave"); },
+  clave() { $("#c-usuario").value = miCorreo(); $("#c-nueva").value = ""; $("#c-repite").value = ""; $("#c-err").textContent = ""; abrir("dlgClave"); },
   async salir() { try { await sb.auth.signOut(); } catch {} },
   recargar() { S.estado = "cargando"; render(); cargar(); },
   cerrar(b) { b.closest("dialog").close(); },
@@ -1159,6 +1173,7 @@ function entrar(sesion) {
   S.sesion = ahoraId ? sesion : null;
   if (!S.sesion) {
     S.yo = null; S.admin = false; S.estado = "cargando"; S.urls = new Map();
+    $("#l-clave").value = "";
     for (const k in S.data) S.data[k] = new Map();
     document.querySelectorAll("dialog[open]").forEach(d => d.close());
     render(); return;
