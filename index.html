@@ -162,6 +162,10 @@ button.fila:hover{background:var(--surface-2)}
 .banda .d{color:var(--ink-2);font-size:14px}
 .banda .der{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .banda.mia{box-shadow:inset 0 0 0 2px var(--c)}
+.banda .lugar{background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:999px;padding:5px 11px;min-height:32px;font-size:14px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.banda .lugar:hover{background:var(--surface)}
+.banda .lugar.falta{border-style:dashed;font-weight:400}
+.banda .lugar svg{flex:none;opacity:.7}
 .banda.libre{background:var(--surface);border:2px dashed var(--navy);border-left:8px solid var(--navy)}
 .banda.libre .n{font:800 16px/1 var(--f-display);font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 .banda.parcial{background:var(--surface-2)}
@@ -509,6 +513,20 @@ fieldset{border:0;padding:0;margin:0}
   </form>
 </dialog>
 
+<dialog id="dlgDestino" aria-labelledby="dlgDestinoT">
+  <form id="fDestino" novalidate>
+    <h2 id="dlgDestinoT">Lugar de la semana</h2>
+    <p class="sub" id="d-cual"></p>
+    <div class="campo"><label for="d-lugar">Dónde va a estar el helicóptero</label><input id="d-lugar" maxlength="40" placeholder="Panguipulli, Ranco, Zona Central…" autocomplete="off">
+      <span class="sub">Lo ven todos los socios. Déjalo vacío para quitarlo.</span></div>
+    <p class="err" id="d-err" role="alert"></p>
+    <div class="dlg-acc">
+      <button class="btn" type="button" data-act="cerrar">Cancelar</button>
+      <button class="btn pri" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="dlgVenc" aria-labelledby="dlgVencT">
   <form id="fVenc" novalidate>
     <h2 id="dlgVencT">Vencimiento</h2>
@@ -842,7 +860,10 @@ function vVerano() {
     if (due) {
       const dest = w.duena.motivo && w.duena.motivo !== "Semana de verano" ? w.duena.motivo : "";
       cls = mia ? "mia" : ""; estilo = cs(due); voz = due.nombre + (dest ? ", " + dest : "");
-      dentro = `<span class="n">${esc(due.nombre)}</span>${dest ? `<span class="d">${esc(dest)}</span>` : ""}`;
+      const lapiz = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      dentro = `<span class="n">${esc(due.nombre)}</span>` + (mia || S.admin
+        ? `<button class="lugar ${dest ? "" : "falta"}" type="button" data-act="lugar-semana" data-id="${esc(w.duena.id)}" aria-label="${dest ? "Cambiar el lugar: " + esc(dest) : "Agregar el lugar"}, semana del ${esc(rango)}">${dest ? esc(dest) + lapiz : "+ Agregar lugar"}</button>`
+        : dest ? `<span class="d">${esc(dest)}</span>` : "");
       der = (mia ? '<span class="tag mia">Tu semana</span>' : "")
         + (mia || S.admin ? `<button class="quitar" type="button" data-act="soltar-semana" data-id="${esc(w.duena.id)}" aria-label="${mia ? "Liberar mi semana del " : "Quitar a " + esc(due.nombre) + " la semana del "}${esc(rango)}">${mia ? "Liberar" : "Quitar"}</button>` : "");
     } else if (otros.length) {
@@ -864,7 +885,7 @@ function vVerano() {
     return `<div class="quien-r"><i class="punto" style="${cs(s)}"></i><b>${esc(s.nombre)}${s.id === S.yo ? ' <span class="tag mia">Tú</span>' : ""}</b><span class="s">${sem.length ? sem.map(w => rangoDias(w.l0, w.l6)).join(" · ") : "sin semana"}</span></div>`; }).join("");
   return `<div class="sec-h"><h2>Verano ${V.y}</h2></div>
   <div class="vres"><span><b>${asignadas} de ${V.sem.length}</b> semanas asignadas.</span>${libres.length ? `<span>Libres:</span>${libres.map(w => `<span class="libre-chip">${rangoDias(w.l0, w.l6)}</span>`).join("")}` : "<span>No queda ninguna libre.</span>"}</div>
-  <p class="nota">Enero y febrero se reparten por semanas completas, de lunes a domingo. Para reservar una semana libre, toca «Reservar semana». Queda bloqueada en el calendario para todos.</p>
+  <p class="nota">Enero y febrero se reparten por semanas completas, de lunes a domingo. Para reservar una semana libre, toca «Reservar semana»; queda bloqueada en el calendario para todos. En tu semana puedes indicar el lugar donde va a estar el helicóptero.</p>
   <div class="vmeses">${mes(0, "Enero", V.sem.filter(w => w.l0 < feb1))}${mes(1, "Febrero", V.sem.filter(w => w.l0 >= feb1))}</div>
   <section class="card"><div class="card-h"><h2>Quién tiene qué</h2></div><div class="quienes">${quienes}</div></section>`;
 }
@@ -1100,6 +1121,14 @@ function abrirVenc(id) {
   $("#e-nombre").value = e ? e.nombre || "" : ""; $("#e-fecha").value = e ? e.fecha || "" : "";
   abrir("dlgVenc");
 }
+function abrirDestino(id) {
+  const r = S.data.reservas.get(id); if (!r) return;
+  if (r.socio !== S.yo && !S.admin) return;
+  S.edit.destino = id; $("#d-err").textContent = "";
+  $("#d-cual").textContent = socio(r.socio).nombre + " · " + rangoDias(r.ini.slice(0, 10), iso(addDays(parseD(r.fin), -1)));
+  $("#d-lugar").value = r.motivo && r.motivo !== "Semana de verano" ? r.motivo : "";
+  abrir("dlgDestino"); $("#d-lugar").select();
+}
 function abrirNombre(id) { S.edit.nombre = id; $("#n-err").textContent = ""; $("#n-nombre").value = socio(id).nombre; abrir("dlgNombre"); $("#n-nombre").select(); }
 function verMedio(p) {
   const u = S.urls.get(p); if (!u) return;
@@ -1190,6 +1219,13 @@ $("#fNovedad").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev
   if (quitadas.length) sb.storage.from("fotos").remove(quitadas).catch(() => {});
   S.repSel = id; S.medSel = 0; if (abierto(data)) S.filtroNov = "abiertas";
   cerrar("dlgNovedad"); toast(ant ? "Reporte actualizado." : "Reporte guardado."); render();
+}); });
+
+$("#fDestino").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#d-err"), async () => {
+  const id = S.edit.destino, r = S.data.reservas.get(id); if (!r) falla("Esa semana ya no está reservada.");
+  const lugar = $("#d-lugar").value.trim().replace(/\s+/g, " ");
+  await guardar("reservas", id, { socio: r.socio, ini: r.ini, fin: r.fin, tipo: "verano", motivo: lugar || "Semana de verano", notas: r.notas || "", creado: r.creado });
+  cerrar("dlgDestino"); toast(lugar ? "Lugar guardado: " + lugar + "." : "Lugar quitado."); render();
 }); });
 
 $("#fVenc").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#e-err"), async () => {
@@ -1287,8 +1323,10 @@ async function conDosPasos(btn, fn) {
 async function asignarSemana(l0, quien, control) {
   if (!S.yo) { abrirLugar(); return; }
   if (control) control.disabled = true;
-  try { await guardarReserva(nuevoId(), { socio: quien, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
-    toast(quien === S.yo ? "Semana reservada a tu nombre." : "Semana asignada a " + socio(quien).nombre + "."); render(); }
+  try { const id = nuevoId();
+    await guardarReserva(id, { socio: quien, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
+    toast(quien === S.yo ? "Semana reservada a tu nombre." : "Semana asignada a " + socio(quien).nombre + "."); render();
+    if (quien === S.yo && S.ruta === "verano") abrirDestino(id); }
   catch (e) { toast(mensajeError(e)); if (control) control.disabled = false; }
 }
 document.addEventListener("change", ev => { const sel = ev.target.closest && ev.target.closest("select.asig"); if (sel && sel.value && S.admin) asignarSemana(sel.dataset.dia, sel.value, sel); });
@@ -1306,6 +1344,7 @@ const ACC = {
   "borrar-reserva"(b) { conDosPasos(b, async () => { await borrar("reservas", S.edit.reserva); cerrar("dlgReserva"); toast("Reserva eliminada."); }); },
   mes(b) { const d = +b.dataset.d; if (d === 0) S.mes = hoy().slice(0, 7); else { const [y, m] = S.mes.split("-").map(Number), x = new Date(y, m - 1 + d, 1); S.mes = `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; } render(); },
   "marcar-semana"(b) { asignarSemana(b.dataset.dia, S.yo, b); },
+  "lugar-semana"(b) { abrirDestino(b.dataset.id); },
   "soltar-semana"(b) { conDosPasos(b, async () => { await borrar("reservas", b.dataset.id); toast("Semana liberada."); }); },
   "nueva-novedad"() { abrirNovedad(null); },
   "editar-novedad"(b) { abrirNovedad(b.dataset.id); },
