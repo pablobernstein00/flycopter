@@ -145,20 +145,27 @@ button.fila:hover{background:var(--surface-2)}
 .fila .cuando{font-size:13px;color:var(--ink-2)}
 .fila .dur{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
 
-/* Verano */
-.ver{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.ver-s{border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--surface)}
-.ver-s.mia{box-shadow:inset 0 0 0 2px var(--navy)}
-.ver-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.ver-h b{font:700 17px/1.2 var(--f-mono)}
-.ver-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-.ver-d span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 3px;border-radius:4px;background:var(--surface-2);font:400 12px/1.2 var(--f-mono);border-bottom:3px solid transparent}
-.ver-d span small{font:400 9px/1 var(--f-body);text-transform:uppercase;color:var(--ink-2)}
-.ver-d span.oc{background:color-mix(in srgb,var(--c) 24%,var(--surface));border-bottom-color:var(--c)}
-.ver-d span.fuera{opacity:.45}
-.ver-q{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;min-height:22px;color:var(--ink-2)}
-.ver-q span{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700}
-.ver-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+/* Verano: enero y febrero lado a lado; cada semana es una franja con el nombre, como en la planilla */
+.vres{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--on-bg-2);font-size:14px}
+.vres b{color:var(--on-bg)}
+.libre-chip{border:2px dashed var(--on-bg-2);color:var(--on-bg);border-radius:999px;padding:2px 12px;font:700 13px/1.5 var(--f-mono);white-space:nowrap}
+.vmeses{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.vmes h3{font:800 20px/1.1 var(--f-display);font-stretch:125%;letter-spacing:.05em;text-transform:uppercase}
+.vdh,.vnums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.vdh{font:700 11px/1 var(--f-display);font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.vnums{font:700 13px/1 var(--f-mono);color:var(--ink-2)}
+.vnums .f{opacity:.4}
+.vsemanas{display:flex;flex-direction:column;gap:12px}
+.vsem{display:flex;flex-direction:column;gap:3px}
+.banda{min-height:58px;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 14px;border-left:8px solid var(--c,var(--ink-2));background:color-mix(in srgb,var(--c,var(--ink-2)) 26%,var(--surface))}
+.banda .n{font:700 17px/1.2 var(--f-body);overflow-wrap:anywhere}
+.banda .d{color:var(--ink-2);font-size:14px}
+.banda .der{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.banda.mia{box-shadow:inset 0 0 0 2px var(--c)}
+.banda.libre{background:var(--surface);border:2px dashed var(--navy);border-left:8px solid var(--navy)}
+.banda.libre .n{font:800 16px/1 var(--f-display);font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.banda.parcial{background:var(--surface-2)}
+.quitar{background:none;border:0;padding:6px 2px;color:var(--crit);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .asig{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:5px 8px;min-height:34px;font-size:13px;font-weight:700;max-width:100%}
 .quienes{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .quien-r{display:flex;align-items:center;gap:8px;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
@@ -166,13 +173,63 @@ button.fila:hover{background:var(--surface-2)}
 .quien-r b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .quien-r span.s{color:var(--ink-2);font-family:var(--f-mono);font-size:13px;text-align:right}
 
-/* Reportes */
-.nov{display:grid;gap:8px;border:1px solid var(--line);border-left:6px solid var(--sev,var(--ink-2));border-radius:var(--r);padding:14px;background:var(--surface)}
-.nov.resuelta{opacity:.82}
-.nov-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.nov h3{font:700 16px/1.3 var(--f-body)}
-.nov .meta{font-size:13px;color:var(--ink-2)}
-.nov p.det{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Reportes: lista a la izquierda, ficha con seguimiento a la derecha */
+.est{display:inline-flex;align-items:center;font:700 11px/1 var(--f-display);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#fff;background:var(--e);white-space:nowrap}
+.rdos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.rlista{gap:4px}
+.rfila{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 10px;border:0;border-left:5px solid var(--sev,var(--ink-2));border-radius:8px;background:none;text-align:left;width:100%}
+.rfila:hover{background:var(--surface-2)}
+.rfila[aria-current="true"]{background:color-mix(in srgb,var(--navy) 8%,var(--surface));box-shadow:inset 0 0 0 2px var(--navy)}
+.rfila b{display:block;font:700 14px/1.3 var(--f-body);overflow-wrap:anywhere}
+.rfila .meta{font-size:12px;color:var(--ink-2)}
+.rfila .der{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.rnum{font:700 13px/1 var(--f-mono);color:var(--ink-2)}
+.rficha h3{font:700 21px/1.25 var(--f-body);overflow-wrap:anywhere}
+.rcab{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.rcab .meta{margin-left:auto;font-size:13px;color:var(--ink-2)}
+.det{white-space:pre-wrap;overflow-wrap:anywhere}
+.gal{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.gal .big{border-radius:10px;overflow:hidden;background:#0B1D36;color:#fff;display:grid;place-items:center;min-height:180px}
+.gal .big button{border:0;padding:0;background:none;display:block;width:100%;cursor:zoom-in}
+.gal .big img,.gal .big video{display:block;width:100%;max-height:420px;object-fit:contain}
+.gal .lado{display:flex;gap:6px;flex-wrap:wrap}
+.thumb.chica{width:62px;height:62px}
+.thumb.vid{background:#0B1D36;color:#fff}
+.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.thumb .play::before{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.thumb[aria-current="true"]{outline:3px solid var(--navy);outline-offset:1px}
+.sub-t{font:800 12px/1 var(--f-display);font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:4px 0}
+.etapa{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;font-size:12px;color:var(--ink-2);min-width:0}
+.etapa::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:var(--line)}
+.etapa:first-child::before{display:none}
+.etapa i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);background:var(--surface);position:relative;z-index:1;display:grid;place-items:center}
+.etapa b{font:700 10px/1.2 var(--f-display);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}
+.etapa.h::before,.etapa.a::before{background:var(--navy)}
+.etapa.h i{background:var(--navy);border-color:var(--navy)}
+.etapa.h i::after{content:"";width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.etapa.a i{border-color:var(--navy);box-shadow:0 0 0 4px color-mix(in srgb,var(--navy) 20%,transparent)}
+.etapa.a i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.etapa.h b,.etapa.a b{color:var(--ink)}
+.tl{display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;position:relative;padding-bottom:14px}
+.ev::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.ev:last-child::before{display:none}
+.ev>i{width:22px;height:22px;border-radius:50%;background:var(--e);border:4px solid var(--surface);box-shadow:0 0 0 2px var(--e);margin-top:1px}
+.ev .q{font-size:13px;color:var(--ink-2);display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
+.ev .q b{color:var(--ink)}
+.ev p{font-size:14px;margin-top:2px}
+.comp{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))}
+.comp textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);min-height:76px;width:100%;resize:vertical}
+.comp .barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comp .barra .der{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comp select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:34px;background:var(--surface);font-weight:700;font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vh:focus-visible + label,label.btn:has(+ .vh:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.rvolver{display:none}
+.etapa{padding:0 3px}.etapa span{overflow-wrap:anywhere}
+@media (max-width:859px){.etapa>span>span{display:block}.etapa .pt{display:none}.etapa b{font-size:9px;letter-spacing:.03em}.rdos.con-sel .rlista{display:none}.rdos:not(.con-sel) .rficha{display:none}.rvolver{display:block}}
 .sev{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;color:var(--sev);border:1.5px solid currentColor;border-radius:999px;padding:3px 9px 3px 7px;background:var(--surface)}
 .sev svg{width:13px;height:13px}
 .sev b{color:var(--ink);font-weight:700}
@@ -180,8 +237,6 @@ button.fila:hover{background:var(--surface-2)}
 .thumb{width:84px;height:84px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--surface-2);position:relative;display:grid;place-items:center;font-size:11px;color:var(--ink-2);text-align:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#0b1d36;color:#fff;display:grid;place-items:center;font-size:13px;line-height:1;border:0}
-.resol{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:14px}
-.nov-acc{display:flex;flex-wrap:wrap;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;min-height:34px}
 .chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
@@ -249,7 +304,7 @@ fieldset{border:0;padding:0;margin:0}
 .dlg-acc .izq{margin-right:auto}
 #dlgFoto{width:auto;max-width:calc(100% - 20px);background:#05080d}
 #dlgFoto .dlg{padding:10px;gap:10px;align-items:center}
-#dlgFoto img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px;margin:0 auto}
+#dlgFoto img,#dlgFoto video{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px;margin:0 auto}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--surface);color:var(--ink);border:2px solid var(--gold);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:60;max-width:calc(100% - 32px);text-align:center}
 .toast:empty{display:none}
 .tip{position:fixed;z-index:70;pointer-events:none;background:#05080d;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
@@ -260,7 +315,7 @@ fieldset{border:0;padding:0;margin:0}
   .acciones{grid-template-columns:repeat(2,auto);justify-content:start}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .socios-l{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ver{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .banda .n{font-size:19px}
   .quienes{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
   .quien-r:nth-child(2){border-top:0}
 }
@@ -277,7 +332,10 @@ fieldset{border:0;padding:0;margin:0}
   .hero-t{padding:28px 32px}
   .g2{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .toast{bottom:28px}
-  .ver{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vmeses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rdos{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .gal.varias{grid-template-columns:minmax(0,1fr) 66px}
+  .gal .lado{flex-direction:column;flex-wrap:nowrap;max-height:420px;overflow:auto;padding:2px}
   /* Mes en grande: cada reserva se lee en su día */
   .dia{min-height:118px;padding:6px}
   .dn{font-size:15px}
@@ -428,7 +486,7 @@ fieldset{border:0;padding:0;margin:0}
 <!-- Reporte -->
 <dialog id="dlgNovedad" aria-labelledby="dlgNovedadT">
   <form id="fNovedad" novalidate>
-    <h2 id="dlgNovedadT">Reportar</h2>
+    <h2 id="dlgNovedadT">Nuevo reporte</h2>
     <div class="campo"><label for="v-titulo">¿Qué quieres reportar?</label><input id="v-titulo" maxlength="90" placeholder="Luz de aterrizaje parpadea, quedó con poco combustible…" autocomplete="off"></div>
     <div class="campo"><label for="v-zona">Parte del helicóptero</label><select id="v-zona"></select></div>
     <fieldset class="campo"><legend>¿Qué tan urgente es?</legend>
@@ -439,7 +497,8 @@ fieldset{border:0;padding:0;margin:0}
       </div>
     </fieldset>
     <div class="campo"><label for="v-detalle">Detalle (opcional)</label><textarea id="v-detalle" maxlength="1200" placeholder="Cuándo pasó, en qué condiciones, qué hiciste…"></textarea></div>
-    <div class="campo" id="v-fotosW"><label for="v-fotos">Fotos</label><input id="v-fotos" type="file" accept="image/*" multiple>
+    <div class="campo" id="v-fotosW"><label for="v-fotos">Fotos o videos</label><input id="v-fotos" type="file" accept="image/*,video/*" multiple>
+      <span class="sub">Videos de hasta 50 MB, unos 20 a 30 segundos.</span>
       <div class="fotos" id="v-prev"></div></div>
     <p class="err" id="v-err" role="alert"></p>
     <div class="dlg-acc">
@@ -447,15 +506,6 @@ fieldset{border:0;padding:0;margin:0}
       <button class="btn" type="button" data-act="cerrar">Cancelar</button>
       <button class="btn pri" type="submit" id="v-ok">Guardar reporte</button>
     </div>
-  </form>
-</dialog>
-
-<dialog id="dlgResolver" aria-labelledby="dlgResolverT">
-  <form id="fResolver" novalidate>
-    <h2 id="dlgResolverT">Marcar como resuelto</h2>
-    <div class="campo"><label for="x-nota">¿Qué se hizo?</label><textarea id="x-nota" maxlength="600" placeholder="Se cambió la ampolleta en el taller."></textarea></div>
-    <p class="err" id="x-err" role="alert"></p>
-    <div class="dlg-acc"><button class="btn" type="button" data-act="cerrar">Cancelar</button><button class="btn pri" type="submit">Marcar resuelto</button></div>
   </form>
 </dialog>
 
@@ -473,8 +523,8 @@ fieldset{border:0;padding:0;margin:0}
   </form>
 </dialog>
 
-<dialog id="dlgFoto" aria-label="Foto">
-  <div class="dlg"><img id="fotoG" alt="Foto del reporte"><button class="btn chico" type="button" data-act="cerrar">Cerrar</button></div>
+<dialog id="dlgFoto" aria-label="Foto o video">
+  <div class="dlg"><img id="fotoG" alt="Foto del reporte"><video id="videoG" controls playsinline hidden></video><button class="btn chico" type="button" data-act="cerrar">Cerrar</button></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -539,6 +589,24 @@ const ICO = {
   nota: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v4M8 4.6v.2"/></svg>'
 };
 const ZONAS = ["Rotor principal", "Rotor de cola", "Motor", "Fuselaje y puertas", "Cabina e instrumentos", "Patines", "Combustible", "Eléctrico y radios", "Otro"];
+const ETAPAS = [["reportado", "Reportado", "#5B6F8C"], ["revision", "En revisión", "var(--warn)"], ["reparacion", "En reparación", "var(--navy)"], ["resuelto", "Resuelto", "var(--ok)"]];
+const etapaI = e => Math.max(0, ETAPAS.findIndex(x => x[0] === e));
+const estHTML = e => { const x = ETAPAS[etapaI(e)]; return `<span class="est" style="--e:${x[2]}">${x[1]}</span>`; };
+const abierto = n => n.estado !== "resuelto";
+const esVideo = p => /\.(mp4|mov|webm|m4v)$/i.test(String(p));
+const MAX_VIDEO = 50 * 1024 * 1024;
+/* Las fechas de creación vienen en hora universal: se muestran en hora de Chile. */
+function enChile(ts) {
+  try { const o = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(ts)).forEach(p => o[p.type] = p.value);
+    return `${o.year}-${o.month}-${o.day}T${o.hour}:${o.minute}`;
+  } catch { return String(ts).slice(0, 16); }
+}
+const fCorta = ts => { const c = enChile(ts); return `${+c.slice(8, 10)} ${MESES[+c.slice(5, 7) - 1]}`; };
+const fCortaH = ts => fCorta(ts) + " · " + enChile(ts).slice(11, 16);
+const diasDesde = ts => Math.round((parseD(hoy()) - parseD(enChile(ts))) / 864e5);
+const haceDias = d => d <= 0 ? "hoy" : d === 1 ? "hace 1 día" : `hace ${d} días`;
 const GRAV = {
   "nota": { t: "Para tener en cuenta", c: "var(--ink-2)", i: "nota" },
   "revisar": { t: "Revisar pronto", c: "var(--warn)", i: "warn" },
@@ -549,9 +617,10 @@ const GRAV = {
 const S = {
   ruta: "inicio", yo: null, mes: hoy().slice(0, 7), filtroNov: "abiertas", periodo: "todo", edit: {},
   sesion: null, admin: false, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
-  data: { socios: new Map(), reservas: new Map(), novedades: new Map(), vencimientos: new Map() }
+  repSel: null, medSel: 0, borrador: { rep: null, texto: "", estado: "", err: "" }, sinSeguimiento: false,
+  data: { socios: new Map(), reservas: new Map(), novedades: new Map(), avances: new Map(), vencimientos: new Map() }
 };
-let sb = null, fotosPend = [], fotosGuardadas = [];
+let sb = null, fotosPend = [], fotosGuardadas = [], avPend = [];
 
 /* ---------- Lectura de datos (lo compartido nunca se da por bueno sin revisar) ---------- */
 function socios() {
@@ -567,10 +636,11 @@ const cs = s => s.n ? `--c:var(--s${s.n})` : "--c:var(--ink-2)";
 function lista(col, ok) { return [...S.data[col]].map(([id, d]) => ({ id, ...d })).filter(ok); }
 const reservas = () => lista("reservas", r => RE_DT.test(r.ini) && RE_DT.test(r.fin) && r.fin > r.ini).sort((a, b) => a.ini < b.ini ? -1 : 1);
 const novedades = () => lista("novedades", n => typeof n.titulo === "string").sort((a, b) => String(b.creado) < String(a.creado) ? -1 : 1);
+const avancesDe = id => lista("avances", a => a.reporte === id).sort((a, b) => String(a.creado) < String(b.creado) ? -1 : 1);
 const vencs = () => lista("vencimientos", e => RE_D.test(e.fecha) && typeof e.nombre === "string").sort((a, b) => a.fecha < b.fecha ? -1 : 1);
 const delDia = (f, rs = reservas()) => { const d0 = f + "T00:00", d1 = sigDia(f) + "T00:00"; return rs.filter(r => r.ini < d1 && r.fin > d0); };
 function estadoHeli() {
-  const ab = novedades().filter(n => n.estado !== "resuelta");
+  const ab = novedades().filter(abierto);
   const nv = ab.filter(n => n.gravedad === "no-volar"), rv = ab.filter(n => n.gravedad === "revisar");
   if (nv.length) return { k: "crit", t: "No volar hasta revisar", d: nv[0].titulo };
   if (rv.length) return { k: "warn", t: rv.length === 1 ? "1 reporte por revisar" : rv.length + " reportes por revisar" };
@@ -601,17 +671,21 @@ function mensajeError(e) {
 /* En la página los socios son "s1"…"s8" y la mantención es "mant"; en la base son 1…8 y vacío. */
 const nDe = id => id && id !== "mant" ? +String(id).slice(1) : null;
 const sDe = n => n == null ? null : "s" + n;
-const TABLA = { reservas: "reservas", novedades: "reportes", vencimientos: "vencimientos" };
+const TABLA = { reservas: "reservas", novedades: "reportes", avances: "avances", vencimientos: "vencimientos" };
 const A_FILA = {
   reservas: d => ({ socio: nDe(d.socio), ini: d.ini, fin: d.fin, tipo: d.tipo === "verano" ? "verano" : "normal", motivo: d.motivo || "", notas: d.notas || "" }),
-  novedades: d => ({ socio: nDe(d.socio), titulo: d.titulo, detalle: d.detalle || "", zona: d.zona || "Otro", gravedad: d.gravedad || "nota", estado: d.estado || "abierta", fotos: d.fotos || [],
+  novedades: d => ({ socio: nDe(d.socio), titulo: d.titulo, detalle: d.detalle || "", zona: d.zona || "Otro", gravedad: d.gravedad || "nota",
+    estado: S.sinSeguimiento ? (d.estado === "resuelto" ? "resuelta" : "abierta") : d.estado || "reportado", fotos: d.fotos || [],
     resuelto_por: d.resuelto ? nDe(d.resuelto.socio) : null, resuelto_fecha: d.resuelto ? d.resuelto.fecha : null, resuelto_nota: d.resuelto ? d.resuelto.nota || "" : null }),
+  avances: d => ({ reporte: d.reporte, socio: nDe(d.socio), texto: d.texto || "", estado: d.estado || null, adjuntos: d.adjuntos || [] }),
   vencimientos: d => ({ nombre: d.nombre, fecha: d.fecha })
 };
 const DE_FILA = {
   reservas: r => ({ socio: r.socio == null ? "mant" : sDe(r.socio), ini: String(r.ini).slice(0, 16), fin: String(r.fin).slice(0, 16), tipo: r.tipo === "verano" ? "verano" : undefined, motivo: r.motivo || "", notas: r.notas || "", creado: r.creado }),
-  novedades: r => ({ socio: sDe(r.socio), titulo: r.titulo, detalle: r.detalle || "", zona: r.zona, gravedad: r.gravedad, estado: r.estado, fotos: Array.isArray(r.fotos) ? r.fotos : [], creado: r.creado,
-    resuelto: r.estado === "resuelta" ? { socio: sDe(r.resuelto_por), fecha: r.resuelto_fecha, nota: r.resuelto_nota || "" } : undefined }),
+  novedades: r => ({ numero: r.numero, socio: sDe(r.socio), titulo: r.titulo, detalle: r.detalle || "", zona: r.zona, gravedad: r.gravedad,
+    estado: r.estado === "abierta" ? "reportado" : r.estado === "resuelta" ? "resuelto" : r.estado, fotos: Array.isArray(r.fotos) ? r.fotos : [], creado: r.creado,
+    resuelto: r.estado === "resuelto" || r.estado === "resuelta" ? { socio: sDe(r.resuelto_por), fecha: r.resuelto_fecha, nota: r.resuelto_nota || "" } : undefined }),
+  avances: r => ({ reporte: r.reporte, socio: sDe(r.socio), texto: r.texto || "", estado: r.estado || null, adjuntos: Array.isArray(r.adjuntos) ? r.adjuntos : [], creado: r.creado }),
   vencimientos: r => ({ nombre: r.nombre, fecha: r.fecha })
 };
 /* Lee todo de nuevo. Las lecturas van en fila, para que la que sigue a un guardado traiga lo recién guardado. */
@@ -620,7 +694,7 @@ const cargar = () => (cola = cola.then(cargarYa));
 async function cargarYa() {
   if (!S.sesion) return;
   try {
-    const [a, b, c, d] = await Promise.all([sb.from("socios").select("*"), sb.from("reservas").select("*"), sb.from("reportes").select("*"), sb.from("vencimientos").select("*")]);
+    const [a, b, c, d, e] = await Promise.all([sb.from("socios").select("*"), sb.from("reservas").select("*"), sb.from("reportes").select("*"), sb.from("vencimientos").select("*"), sb.from("avances").select("*")]);
     const err = a.error || b.error || c.error || d.error;
     if (err) throw err;
     if (!S.sesion) return;
@@ -628,6 +702,9 @@ async function cargarYa() {
     S.data.reservas = new Map(b.data.map(r => [r.id, DE_FILA.reservas(r)]));
     S.data.novedades = new Map(c.data.map(r => [r.id, DE_FILA.novedades(r)]));
     S.data.vencimientos = new Map(d.data.map(r => [r.id, DE_FILA.vencimientos(r)]));
+    /* Si todavía no se ejecutó el script de seguimiento, la página sigue funcionando sin avances. */
+    S.sinSeguimiento = !!e.error;
+    S.data.avances = new Map((e.error ? [] : e.data).map(r => [r.id, DE_FILA.avances(r)]));
     const mio = a.data.find(r => r.user_id === S.sesion.user.id);
     S.yo = mio ? "s" + mio.n : null;
     S.admin = !!(mio && mio.admin === true);
@@ -646,7 +723,8 @@ async function cargarYa() {
 /* Las fotos están en un espacio privado: se piden direcciones temporales para mostrarlas. */
 async function firmarFotos() {
   if (Date.now() - S.urlsT > 45 * 60e3) { S.urls = new Map([...S.urls].filter(([, v]) => String(v).startsWith("blob:"))); S.urlsT = Date.now(); }
-  const faltan = [...new Set(novedades().flatMap(n => Array.isArray(n.fotos) ? n.fotos : []))].filter(p => typeof p === "string" && !S.urls.has(p));
+  const rutas = [...novedades().flatMap(n => Array.isArray(n.fotos) ? n.fotos : []), ...[...S.data.avances.values()].flatMap(a => a.adjuntos)];
+  const faltan = [...new Set(rutas)].filter(p => typeof p === "string" && !S.urls.has(p));
   if (!faltan.length) return;
   const { data, error } = await sb.storage.from("fotos").createSignedUrls(faltan, 3600);
   if (error || !Array.isArray(data)) return;
@@ -727,7 +805,7 @@ function mesHTML() {
 function vInicio() {
   const now = ahora(), V = verano();
   const prox = reservas().filter(r => r.fin > now).slice(0, 8);
-  const ab = novedades().filter(n => n.estado !== "resuelta").slice(0, 4);
+  const ab = novedades().filter(abierto).slice(0, 4);
   const libres = V.sem.filter(s => !s.l.length).length, mias = V.sem.filter(s => s.duena && s.duena.socio === S.yo);
   return `<div class="acciones">
     <button class="btn pri" type="button" data-act="nueva-reserva">Reservar hora</button>
@@ -739,66 +817,133 @@ function vInicio() {
       ${prox.length ? `<div class="filas">${prox.map(filaReserva).join("")}</div>` : `<p class="vacio">No hay reservas próximas. El helicóptero está libre.</p>`}
     </section>
     <div class="col-d">
-      <section class="card"><div class="card-h"><h2>Verano ${V.y}</h2><a class="link" href="#verano">Marcar mi semana</a></div>
+      <section class="card"><div class="card-h"><h2>Verano ${V.y}</h2><a class="link" href="#verano">Reservar mi semana</a></div>
         <p><span class="num" style="font-size:22px;font-weight:700">${libres}</span> de ${V.sem.length} semanas de enero y febrero siguen libres.</p>
-        <p class="sub">${mias.length ? "Tu semana: " + esc(mias.map(s => rangoDias(s.l0, s.l6)).join(", ")) + "." : S.yo ? "Todavía no marcas tu semana." : "Elige tu lugar y marca tu semana."}</p>
+        <p class="sub">${mias.length ? "Tu semana: " + esc(mias.map(s => rangoDias(s.l0, s.l6)).join(", ")) + "." : S.yo ? "Todavía no reservas tu semana." : "Elige tu lugar y reserva tu semana."}</p>
       </section>
       <section class="card"><div class="card-h"><h2>Reportes abiertos</h2><a class="link" href="#reportes">Ver todos</a></div>
-        ${ab.length ? `<div class="filas">${ab.map(n => `<div class="fila" style="grid-template-columns:1fr auto"><span><b>${esc(n.titulo)}</b><br><span class="cuando">${esc(n.zona || "")} · ${esc(socio(n.socio).nombre)}${(n.fotos || []).length ? " · " + n.fotos.length + " foto" + (n.fotos.length > 1 ? "s" : "") : ""}</span></span>${sevHTML(n.gravedad)}</div>`).join("")}</div>`
+        ${ab.length ? `<div class="filas">${ab.map(n => `<button class="fila" type="button" data-act="rep-abrir" data-id="${esc(n.id)}" style="grid-template-columns:1fr auto"><span><b>${n.numero ? "#" + n.numero + " · " : ""}${esc(n.titulo)}</b><br><span class="cuando">${esc(n.zona || "")} · ${esc(socio(n.socio).nombre)} · ${ETAPAS[etapaI(n.estado)][1]}</span></span>${sevHTML(n.gravedad)}</button>`).join("")}</div>`
           : `<p class="vacio">Nadie ha reportado nada pendiente.</p>`}
-        <div><button class="btn chico" type="button" data-act="nueva-novedad">Reportar</button></div>
+        <div><button class="btn chico" type="button" data-act="nueva-novedad">Nuevo reporte</button></div>
       </section>
     </div>
   </div>`;
 }
 
 function vVerano() {
-  const V = verano(), ss = socios(), libres = V.sem.filter(s => !s.l.length).length;
-  const tarjetas = V.sem.map(w => {
-    const due = w.duena ? socio(w.duena.socio) : null, mia = w.duena && w.duena.socio === S.yo;
-    const dias = Array.from({ length: 7 }, (_, k) => { const f = iso(addDays(parseD(w.l0), k)), o = delDia(f, w.l), s = o.length ? socio(o[0].socio) : null;
-      const fuera = +f.slice(0, 4) !== V.y || +f.slice(5, 7) > 2, quien = o.length ? [...new Set(o.map(r => socio(r.socio).nombre))].join(", ") : "libre";
-      return `<span class="${s ? "oc" : ""} ${fuera ? "fuera" : ""}" ${s ? `style="${cs(s)}"` : ""} data-tip="${esc(fFecha(f) + ": " + quien)}"><small>${DIAS[k][0]}</small>${+f.slice(8)}</span>`; }).join("");
+  const V = verano(), ss = socios(), feb1 = V.y + "-02-01";
+  const libres = V.sem.filter(w => !w.l.length), asignadas = V.sem.filter(w => w.duena).length;
+  const semana = (w, mi) => {
+    const due = w.duena ? socio(w.duena.socio) : null, mia = !!w.duena && w.duena.socio === S.yo, rango = rangoDias(w.l0, w.l6);
+    const nums = Array.from({ length: 7 }, (_, k) => { const f = iso(addDays(parseD(w.l0), k));
+      return `<span class="${+f.slice(0, 4) !== V.y || +f.slice(5, 7) - 1 !== mi ? "f" : ""}">${+f.slice(8)}</span>`; }).join("");
     const otros = [...new Set(w.l.filter(r => r.tipo !== "verano").map(r => r.socio))].map(socio);
-    let quien, acc = "";
-    const asignar = S.admin ? `<select class="asig" data-dia="${w.l0}" aria-label="Asignar la semana del ${esc(rangoDias(w.l0, w.l6))} a un socio"><option value="">Asignar a…</option>${ss.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join("")}</select>` : "";
-    if (due) { const dest = w.duena.motivo && w.duena.motivo !== "Semana de verano" ? w.duena.motivo : "";
-      quien = `<span><i class="punto" style="${cs(due)}"></i>${esc(due.nombre)}</span>${dest ? esc(dest) : ""}${mia ? '<span class="tag mia" style="align-self:center">Tu semana</span>' : ""}`;
-      if (mia || S.admin) acc = `<button class="btn chico peligro" type="button" data-act="soltar-semana" data-id="${esc(w.duena.id)}">${mia ? "Soltar mi semana" : "Quitar a " + esc(due.nombre)}</button>`; }
-    else if (otros.length) quien = `Con reservas por hora de ${otros.map(s => `<span><i class="punto" style="${cs(s)}"></i>${esc(s.nombre)}</span>`).join("")}`;
-    else { quien = "Libre"; acc = `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Marcar como mía</button>${asignar}`; }
-    return `<div class="ver-s ${mia ? "mia" : ""}" ${due ? `style="${cs(due)}"` : ""}>
-      <div class="ver-h"><b>${rangoDias(w.l0, w.l6)}</b><span class="tag">Semana ${w.i}</span></div>
-      <div class="ver-d">${dias}</div><div class="ver-q">${quien}</div>${acc ? `<div class="ver-a">${acc}</div>` : ""}</div>`; }).join("");
+    let cls, estilo = "", dentro, der = "", voz;
+    if (due) {
+      const dest = w.duena.motivo && w.duena.motivo !== "Semana de verano" ? w.duena.motivo : "";
+      cls = mia ? "mia" : ""; estilo = cs(due); voz = due.nombre + (dest ? ", " + dest : "");
+      dentro = `<span class="n">${esc(due.nombre)}</span>${dest ? `<span class="d">${esc(dest)}</span>` : ""}`;
+      der = (mia ? '<span class="tag mia">Tu semana</span>' : "")
+        + (mia || S.admin ? `<button class="quitar" type="button" data-act="soltar-semana" data-id="${esc(w.duena.id)}" aria-label="${mia ? "Liberar mi semana del " : "Quitar a " + esc(due.nombre) + " la semana del "}${esc(rango)}">${mia ? "Liberar" : "Quitar"}</button>` : "");
+    } else if (otros.length) {
+      cls = "parcial"; voz = "con reservas por hora";
+      dentro = `<span class="d">Con reservas por hora de ${otros.map(x => esc(x.nombre)).join(", ")}</span>`;
+    } else {
+      cls = "libre"; voz = "libre";
+      dentro = `<span class="n">Libre</span>`;
+      der = `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Reservar semana</button>`
+        + (S.admin ? `<select class="asig" data-dia="${w.l0}" aria-label="Asignar la semana del ${esc(rango)} a un socio"><option value="">Asignar a…</option>${ss.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join("")}</select>` : "");
+    }
+    return `<div class="vsem" role="group" aria-label="Semana del ${esc(rango)}: ${esc(voz)}"><div class="vnums" aria-hidden="true">${nums}</div>
+      <div class="banda ${cls}" ${estilo ? `style="${estilo}"` : ""}>${dentro}${der ? `<span class="der">${der}</span>` : ""}</div></div>`;
+  };
+  const mes = (mi, nombre, sem) => `<section class="card vmes"><h3>${nombre} ${V.y}</h3>
+    <div class="vdh" aria-hidden="true">${DIAS.map(d => `<span>${d[0]}</span>`).join("")}</div>
+    <div class="vsemanas">${sem.map(w => semana(w, mi)).join("")}</div></section>`;
   const quienes = ss.map(s => { const sem = V.sem.filter(w => w.duena && w.duena.socio === s.id);
     return `<div class="quien-r"><i class="punto" style="${cs(s)}"></i><b>${esc(s.nombre)}${s.id === S.yo ? ' <span class="tag mia">Tú</span>' : ""}</b><span class="s">${sem.length ? sem.map(w => rangoDias(w.l0, w.l6)).join(" · ") : "sin semana"}</span></div>`; }).join("");
-  return `<div class="sec-h"><h2>Verano ${V.y}</h2><span class="sub">${libres} de ${V.sem.length} semanas libres</span></div>
-  <p class="nota">Enero y febrero se reparten por semanas completas, de lunes a domingo. Cada socio marca la suya: toca «Marcar como mía» en una semana libre. Queda bloqueada en el calendario para todos.</p>
-  <div class="ver">${tarjetas}</div>
+  return `<div class="sec-h"><h2>Verano ${V.y}</h2></div>
+  <div class="vres"><span><b>${asignadas} de ${V.sem.length}</b> semanas asignadas.</span>${libres.length ? `<span>Libres:</span>${libres.map(w => `<span class="libre-chip">${rangoDias(w.l0, w.l6)}</span>`).join("")}` : "<span>No queda ninguna libre.</span>"}</div>
+  <p class="nota">Enero y febrero se reparten por semanas completas, de lunes a domingo. Para reservar una semana libre, toca «Reservar semana». Queda bloqueada en el calendario para todos.</p>
+  <div class="vmeses">${mes(0, "Enero", V.sem.filter(w => w.l0 < feb1))}${mes(1, "Febrero", V.sem.filter(w => w.l0 >= feb1))}</div>
   <section class="card"><div class="card-h"><h2>Quién tiene qué</h2></div><div class="quienes">${quienes}</div></section>`;
 }
 
-const thumbFoto = (id, i, titulo) => { const u = S.urls.get(id);
-  return u ? `<button class="thumb" type="button" data-act="ver-foto" data-src="${esc(u)}" aria-label="Ver foto ${i + 1}"><img loading="lazy" src="${esc(u)}" alt="Foto ${i + 1} de: ${esc(titulo)}"></button>`
-    : `<span class="thumb">${u === "" ? "Foto no disponible" : "Cargando…"}</span>`; };
+/* Miniatura de una foto o un video guardado. */
+function miniatura(p, cls, act, extra) {
+  const u = S.urls.get(p);
+  if (!u) return `<span class="thumb ${cls}">${u === "" ? "No disponible" : "Cargando…"}</span>`;
+  return esVideo(p)
+    ? `<button class="thumb vid ${cls}" type="button" data-act="${act}" ${extra} aria-label="Ver video"><video src="${esc(u)}#t=0.1" preload="metadata" muted playsinline></video><span class="play"></span></button>`
+    : `<button class="thumb ${cls}" type="button" data-act="${act}" ${extra} aria-label="Ver foto"><img loading="lazy" src="${esc(u)}" alt=""></button>`;
+}
+/* Miniatura de un archivo recién elegido, que todavía no se sube. */
+const previa = (f, i, act) => `<span class="thumb ${f.vid ? "vid" : ""}">${f.vid ? `<video src="${esc(f.url)}#t=0.1" preload="metadata" muted playsinline></video><span class="play"></span>` : `<img src="${esc(f.url)}" alt="">`}<button class="x" type="button" data-act="${act}" data-i="${i}" aria-label="Quitar ${f.vid ? "video" : "foto"} ${i + 1}">×</button></span>`;
+const cuentaMedios = l => { const v = l.filter(esVideo).length, f = l.length - v;
+  return [f ? f + " foto" + (f > 1 ? "s" : "") : "", v ? v + " video" + (v > 1 ? "s" : "") : ""].filter(Boolean).join(" y "); };
+
+function fichaHTML(n, id) {
+  const av = avancesDe(id), med = (n.fotos || []).filter(x => typeof x === "string"), iE = etapaI(n.estado), dias = diasDesde(n.creado);
+  const iSel = clamp(S.medSel, 0, Math.max(0, med.length - 1)), pSel = med[iSel], uSel = pSel ? S.urls.get(pSel) : null;
+  const galeria = !med.length ? "" : `<div class="gal ${med.length > 1 ? "varias" : ""}"><div class="big">${!uSel ? `<span>${uSel === "" ? "No disponible" : "Cargando…"}</span>`
+      : esVideo(pSel) ? `<video src="${esc(uSel)}" controls playsinline preload="metadata"></video>`
+      : `<button type="button" data-act="ver-medio" data-p="${esc(pSel)}" aria-label="Ampliar la foto"><img src="${esc(uSel)}" alt="Foto del reporte"></button>`}</div>
+    ${med.length > 1 ? `<div class="lado">${med.map((p, i) => miniatura(p, "chica", "med-sel", `data-i="${i}" aria-current="${i === iSel}"`)).join("")}</div>` : ""}</div>`;
+  /* Línea de etapas: quién y cuándo dejó el reporte en cada una. */
+  const hito = i => { if (i === 0) return { f: n.creado, s: n.socio }; const a = [...av].reverse().find(x => x.estado === ETAPAS[i][0]); return a ? { f: a.creado, s: a.socio } : null; };
+  const pasos = ETAPAS.map((x, i) => { const h = i <= iE ? hito(i) : null;
+    return `<div class="etapa ${i < iE ? "h" : i === iE ? "a" : ""}"><i></i><b>${x[1]}</b><span>${h ? `<span>${esc(fCorta(h.f))}</span><span class="pt"> · </span><span>${esc(socio(h.s).nombre.split(" ")[0])}</span>` : "&nbsp;"}</span></div>`; }).join("");
+  const cm = cuentaMedios(med);
+  const evs = [{ id: null, socio: n.socio, creado: n.creado, estado: "reportado", texto: "Reportó el problema" + (cm ? ", con " + cm : "") + ".", adjuntos: [] }, ...av];
+  const tl = evs.map(a => `<div class="ev"><i style="--e:${a.estado ? ETAPAS[etapaI(a.estado)][2] : "var(--line)"}"></i><div>
+      <div class="q"><b>${esc(socio(a.socio).nombre)}</b><span>${esc(fCortaH(a.creado))}</span>${a.estado ? estHTML(a.estado) : ""}${a.id && (a.socio === S.yo || S.admin) ? `<button class="quitar" type="button" data-act="av-borrar" data-id="${esc(a.id)}">Eliminar</button>` : ""}</div>
+      ${a.texto ? `<p class="det">${esc(a.texto)}</p>` : ""}
+      ${a.adjuntos.length ? `<div class="fotos" style="margin-top:6px">${a.adjuntos.map(p => miniatura(p, "chica", "ver-medio", `data-p="${esc(p)}"`)).join("")}</div>` : ""}</div></div>`).join("");
+  const comp = S.sinSeguimiento ? `<p class="sub">Para registrar avances y cambiar la etapa falta ejecutar en Supabase el archivo supabase-reportes-seguimiento.sql.</p>`
+    : !S.yo ? "" : `<div class="comp">
+      <label class="sub-t" for="av-texto">Agregar avance</label>
+      <textarea id="av-texto" maxlength="1200" placeholder="Qué se hizo, qué falta, cuándo estará listo…">${esc(S.borrador.texto)}</textarea>
+      ${avPend.length ? `<div class="fotos">${avPend.map((f, i) => previa(f, i, "av-quitar-p")).join("")}</div>` : ""}
+      <p class="err" id="av-err" role="alert">${esc(S.borrador.err || "")}</p>
+      <div class="barra"><label class="btn chico" for="av-archivo">Adjuntar foto o video</label><input class="vh" id="av-archivo" type="file" accept="image/*,video/*" multiple>
+        <span class="der"><label class="sub" for="av-estado">Etapa</label>
+          <select id="av-estado">${ETAPAS.map(x => `<option value="${x[0]}" ${(S.borrador.estado || n.estado) === x[0] ? "selected" : ""}>${x[1]}</option>`).join("")}</select>
+          <button class="btn chico pri" type="button" id="av-ok" data-act="av-guardar">Guardar avance</button></span></div></div>`;
+  return `<section class="card rficha">
+    <div class="rvolver"><button class="btn chico" type="button" data-act="rep-volver">‹ Volver a la lista</button></div>
+    <div class="rcab">${n.numero ? `<span class="rnum">#${n.numero}</span>` : ""}${estHTML(n.estado)}${sevHTML(n.gravedad)}<span class="tag">${esc(n.zona || "Otro")}</span>
+      <span class="meta">${abierto(n) ? "Abierto " + haceDias(dias) : "Resuelto" + (n.resuelto && n.resuelto.fecha ? " el " + esc(fFechaA(String(n.resuelto.fecha).slice(0, 10))) : "")}</span></div>
+    <h3>${esc(n.titulo)}</h3>
+    ${n.detalle ? `<p class="det">${esc(n.detalle)}</p>` : ""}
+    ${galeria}
+    <div class="etapas" role="img" aria-label="Etapa actual: ${ETAPAS[iE][1]}">${pasos}</div>
+    <span class="sub-t">Seguimiento</span>
+    <div class="tl">${tl}</div>
+    ${comp}
+    <div><button class="link" type="button" data-act="editar-novedad" data-id="${esc(id)}" style="font-size:13px;font-weight:400">Editar el reporte</button></div>
+  </section>`;
+}
+
 function vReportes() {
   const todas = novedades(), f = S.filtroNov;
-  const l = todas.filter(n => f === "todas" ? true : f === "resueltas" ? n.estado === "resuelta" : n.estado !== "resuelta");
-  const cuenta = { abiertas: todas.filter(n => n.estado !== "resuelta").length, resueltas: todas.filter(n => n.estado === "resuelta").length, todas: todas.length };
-  return `<div class="sec-h"><h2>Reportes del helicóptero</h2><button class="btn pri" type="button" data-act="nueva-novedad">Reportar</button></div>
-  <p class="nota">Cualquier cosa que los demás socios deban saber: algo que arreglar, cómo quedó el helicóptero, un aviso. No reemplaza la bitácora oficial de la aeronave ni la revisión de un mecánico habilitado.</p>
+  const l = todas.filter(n => f === "todas" ? true : f === "resueltas" ? !abierto(n) : abierto(n));
+  const cuenta = { abiertas: todas.filter(abierto).length, resueltas: todas.filter(n => !abierto(n)).length, todas: todas.length };
+  let sel = S.repSel && S.data.novedades.has(S.repSel) ? S.repSel : null;
+  if (!sel && l.length && matchMedia("(min-width:860px)").matches) sel = l[0].id;
+  if (S.borrador.rep !== sel) { avPend.forEach(x => URL.revokeObjectURL(x.url)); avPend = []; S.borrador = { rep: sel, texto: "", estado: "", err: "" }; S.medSel = 0; }
+  S.repSel = sel;
+  const fila = n => { const G = GRAV[n.gravedad] || GRAV.nota, cm = cuentaMedios([...(n.fotos || []), ...avancesDe(n.id).flatMap(a => a.adjuntos)]);
+    return `<button class="rfila" type="button" data-act="rep-ver" data-id="${esc(n.id)}" aria-current="${n.id === sel}" style="--sev:${G.c}">
+      <span class="rnum">${n.numero ? "#" + n.numero : ""}</span>
+      <span><b>${esc(n.titulo)}</b><span class="meta">${esc(n.zona || "Otro")} · ${esc(socio(n.socio).nombre)} · ${esc(fCorta(n.creado))}${cm ? " · " + cm : ""}</span></span>
+      <span class="der">${estHTML(n.estado)}${abierto(n) ? `<span class="meta">${haceDias(diasDesde(n.creado))}</span>` : ""}</span></button>`; };
+  return `<div class="sec-h"><h2>Reportes del helicóptero</h2><button class="btn pri" type="button" data-act="nueva-novedad">Nuevo reporte</button></div>
+  <p class="nota">Cualquier cosa que los demás socios deban saber: algo que arreglar, cómo quedó el helicóptero, un aviso. Cada reporte avanza por cuatro etapas y guarda su historial. No reemplaza la bitácora oficial de la aeronave ni la revisión de un mecánico habilitado.</p>
   <div class="chips" role="group" aria-label="Filtrar">${[["abiertas", "Abiertos"], ["resueltas", "Resueltos"], ["todas", "Todos"]].map(([k, t]) => `<button class="chip" type="button" data-act="filtro-nov" data-f="${k}" aria-pressed="${f === k}">${t} <span class="num">${cuenta[k]}</span></button>`).join("")}</div>
-  ${l.length ? l.map(n => { const G = GRAV[n.gravedad] || GRAV.nota, res = n.estado === "resuelta", fotos = Array.isArray(n.fotos) ? n.fotos.filter(x => typeof x === "string").slice(0, 12) : [];
-    return `<article class="nov ${res ? "resuelta" : ""}" style="--sev:${res ? "var(--ok)" : G.c}">
-      <div class="nov-top">${res ? `<span class="sev" style="--sev:var(--ok)">${ICO.ok}<b>Resuelto</b></span>` : sevHTML(n.gravedad)}<span class="tag">${esc(n.zona || "Otro")}</span></div>
-      <h3>${esc(n.titulo)}</h3>
-      ${n.detalle ? `<p class="det">${esc(n.detalle)}</p>` : ""}
-      ${fotos.length ? `<div class="fotos">${fotos.map((id, i) => thumbFoto(id, i, n.titulo)).join("")}</div>` : ""}
-      <p class="meta">Reportó ${esc(socio(n.socio).nombre)}${n.creado ? " el " + esc(fFechaA(String(n.creado).slice(0, 10))) : ""}</p>
-      ${res && n.resuelto ? `<p class="resol"><b>Resuelto</b>${n.resuelto.fecha ? " el " + esc(fFechaA(String(n.resuelto.fecha).slice(0, 10))) : ""} por ${esc(socio(n.resuelto.socio).nombre)}${n.resuelto.nota ? ": " + esc(n.resuelto.nota) : "."}</p>` : ""}
-      <div class="nov-acc">${res ? `<button class="btn chico" type="button" data-act="reabrir" data-id="${esc(n.id)}">Reabrir</button>` : `<button class="btn chico pri" type="button" data-act="resolver" data-id="${esc(n.id)}">Marcar resuelto</button>`}
-        <button class="btn chico" type="button" data-act="editar-novedad" data-id="${esc(n.id)}">Editar</button></div>
-    </article>`; }).join("") : `<section class="card"><p class="vacio">${f === "abiertas" ? "No hay reportes abiertos. Si ves algo en el helicóptero, repórtalo con una foto." : "Nada por aquí todavía."}</p><div><button class="btn chico pri" type="button" data-act="nueva-novedad">Reportar</button></div></section>`}`;
+  ${todas.length ? `<div class="rdos ${sel ? "con-sel" : ""}">
+    <section class="card rlista">${l.length ? l.map(fila).join("") : `<p class="vacio">${f === "abiertas" ? "No hay reportes abiertos." : "Nada por aquí todavía."}</p>`}</section>
+    ${sel ? fichaHTML(S.data.novedades.get(sel), sel) : `<section class="card rficha"><p class="vacio">Elige un reporte de la lista para ver su seguimiento.</p></section>`}</div>`
+    : `<section class="card"><p class="vacio">Todavía no hay reportes. Si ves algo en el helicóptero, repórtalo con una foto o un video.</p></section>`}`;
 }
 
 function vDatos() {
@@ -823,8 +968,8 @@ function vDatos() {
   <div class="tiles">
     <div class="tile"><b>${ocupMes}<small> de ${dimMes}</small></b><span>días con reserva este mes</span></div>
     <div class="tile"><b>${rs.filter(r => r.fin > now).length}</b><span>reservas por venir</span></div>
-    <div class="tile"><b>${V.sem.filter(w => w.duena).length}<small> de ${V.sem.length}</small></b><span>semanas de verano ${V.y} marcadas</span></div>
-    <div class="tile"><b>${novedades().filter(n => n.estado !== "resuelta").length}</b><span>reportes abiertos</span></div>
+    <div class="tile"><b>${V.sem.filter(w => w.duena).length}<small> de ${V.sem.length}</small></b><span>semanas de verano ${V.y} reservadas</span></div>
+    <div class="tile"><b>${novedades().filter(abierto).length}</b><span>reportes abiertos</span></div>
   </div>
   <div class="grid g2">
     <section class="card"><div class="card-h"><h2>Días reservados por socio</h2><span class="sub">${pT}</span></div>${barras(porSocio)}
@@ -859,7 +1004,10 @@ function render() {
   $("#avisos").innerHTML = avisos();
   $("#hero").hidden = S.ruta !== "inicio";
   $("#heroEstado").innerHTML = pill(estadoHeli());
+  /* Si se está escribiendo un avance, al redibujar se conserva el cursor. */
+  const act = document.activeElement, foco = act && act.id === "av-texto" ? [act.selectionStart, act.selectionEnd] : null;
   $("#vista").innerHTML = VISTAS[S.ruta]();
+  if (foco) { const t = $("#av-texto"); if (t) { t.focus(); try { t.setSelectionRange(foco[0], foco[1]); } catch {} } }
   document.querySelectorAll("[data-r]").forEach(a => a.dataset.r === S.ruta ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const yo = S.yo ? socio(S.yo) : null;
   $("#yoNombre").textContent = yo ? yo.nombre : "Mi cuenta";
@@ -926,16 +1074,17 @@ function abrirReserva(id, pre = {}) {
   $("#r-ffin").value = r ? r.fin.slice(0, 10) : dia; $("#r-hfin").value = r ? fHora(r.fin) : "12:00";
   $("#r-motivo").value = r ? r.motivo || "" : ""; $("#r-notas").value = r ? r.notas || "" : "";
   const e = estadoHeli(), t = $("#r-tierra");
-  t.hidden = e.k !== "crit"; t.textContent = e.k === "crit" ? "Ojo: hay un reporte marcado como No volar hasta revisar: " + e.d : "";
+  t.hidden = e.k !== "crit"; t.textContent = e.k === "crit" ? "Atención: hay un reporte marcado como No volar hasta revisar: " + e.d : "";
   pintarOcupado(); abrir("dlgReserva");
 }
 function pintarPrev() {
-  $("#v-prev").innerHTML = fotosGuardadas.map((id, i) => `<span class="thumb">${S.urls.get(id) ? `<img src="${esc(S.urls.get(id))}" alt="Foto guardada ${i + 1}">` : "Foto"}<button class="x" type="button" data-act="quitar-foto-g" data-i="${i}" aria-label="Quitar foto guardada ${i + 1}">×</button></span>`).join("")
-    + fotosPend.map((f, i) => `<span class="thumb"><img src="${esc(f.url)}" alt="Foto nueva ${i + 1}"><button class="x" type="button" data-act="quitar-foto-p" data-i="${i}" aria-label="Quitar foto nueva ${i + 1}">×</button></span>`).join("");
+  $("#v-prev").innerHTML = fotosGuardadas.map((id, i) => { const u = S.urls.get(id);
+      return `<span class="thumb ${esVideo(id) ? "vid" : ""}">${!u ? "Archivo" : esVideo(id) ? `<video src="${esc(u)}#t=0.1" preload="metadata" muted playsinline></video><span class="play"></span>` : `<img src="${esc(u)}" alt="">`}<button class="x" type="button" data-act="quitar-foto-g" data-i="${i}" aria-label="Quitar archivo guardado ${i + 1}">×</button></span>`; }).join("")
+    + fotosPend.map((f, i) => previa(f, i, "quitar-foto-p")).join("");
 }
 function abrirNovedad(id) {
   const n = id ? S.data.novedades.get(id) : null; S.edit.novedad = id || null;
-  $("#dlgNovedadT").textContent = n ? "Editar reporte" : "Reportar";
+  $("#dlgNovedadT").textContent = n ? "Editar reporte" : "Nuevo reporte";
   if (!S.yo) { abrirLugar(); return; }
   $("#v-del").hidden = !n || (n.socio !== S.yo && !S.admin); $("#v-err").textContent = "";
   $("#v-titulo").value = n ? n.titulo || "" : ""; $("#v-detalle").value = n ? n.detalle || "" : "";
@@ -952,8 +1101,42 @@ function abrirVenc(id) {
   abrir("dlgVenc");
 }
 function abrirNombre(id) { S.edit.nombre = id; $("#n-err").textContent = ""; $("#n-nombre").value = socio(id).nombre; abrir("dlgNombre"); $("#n-nombre").select(); }
-function abrirResolver(id) { if (!S.yo) { abrirLugar(); return; } S.edit.resolver = id; $("#x-err").textContent = ""; $("#x-nota").value = ""; abrir("dlgResolver"); }
+function verMedio(p) {
+  const u = S.urls.get(p); if (!u) return;
+  const vid = esVideo(p), img = $("#fotoG"), v = $("#videoG");
+  img.hidden = vid; v.hidden = !vid;
+  if (vid) { v.src = u; } else { img.src = u; }
+  abrir("dlgFoto");
+}
+$("#dlgFoto").addEventListener("close", () => { const v = $("#videoG"); try { v.pause(); } catch {} v.removeAttribute("src"); v.load(); });
 
+/* Deja un archivo elegido listo para subir: las fotos se achican; los videos van tal cual, con tope de 50 MB. */
+async function preparar(file) {
+  const nombre = String(file.name || "");
+  if (/^video\//.test(file.type) || /\.(mp4|mov|webm|m4v)$/i.test(nombre)) {
+    if (file.size > MAX_VIDEO) throw { msg: `El video pesa ${Math.round(file.size / 1048576)} MB y el máximo es 50 MB. Graba un clip más corto, de unos 20 a 30 segundos.` };
+    const pista = file.type + " " + nombre, ext = /webm/i.test(pista) ? "webm" : /quicktime|\.mov$/i.test(pista) ? "mov" : "mp4";
+    return { blob: file, url: URL.createObjectURL(file), vid: true, ext, mime: file.type || (ext === "mov" ? "video/quicktime" : "video/" + ext) };
+  }
+  try { const blob = await achicar(file); return { blob, url: URL.createObjectURL(blob), vid: false, ext: "jpg", mime: "image/jpeg" }; }
+  catch { throw { msg: "No se pudo leer una de las fotos. Prueba con JPG o PNG." }; }
+}
+/* Sube los archivos pendientes y devuelve dónde quedaron. Si algo falla a medias, lo ya subido no se repite. */
+async function subirPend(pend, aviso) {
+  const rutas = [];
+  for (let i = 0; i < pend.length; i++) {
+    const f = pend[i];
+    if (!f.ruta) {
+      if (aviso) aviso(`Subiendo ${f.vid ? "video" : "foto"} ${i + 1} de ${pend.length}…`);
+      const ruta = S.sesion.user.id + "/" + nuevoId() + "." + f.ext;
+      const { error } = await sb.storage.from("fotos").upload(ruta, f.blob, { contentType: f.mime });
+      if (error) throw { msg: /exceed|too large|maximum|413/i.test(String(error.message)) ? `El archivo ${i + 1} pesa más de lo permitido (50 MB).` : `No se pudo subir el archivo ${i + 1}. Revisa tu conexión e intenta de nuevo.` };
+      S.urls.set(ruta, f.url); f.ruta = ruta;
+    }
+    rutas.push(f.ruta);
+  }
+  return rutas;
+}
 /* Las fotos se achican antes de subirlas: un celular saca fotos de varios megas. */
 function achicar(file) {
   return new Promise((ok, no) => {
@@ -998,28 +1181,15 @@ $("#fNovedad").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev
   const titulo = $("#v-titulo").value.trim();
   if (!titulo) falla("Escribe en pocas palabras qué quieres reportar.");
   const grav = document.querySelector('input[name="v-grav"]:checked')?.value || "nota";
-  const btn = $("#v-ok"), ids = [...fotosGuardadas];
-  for (let i = 0; i < fotosPend.length; i++) {
-    btn.textContent = `Subiendo foto ${i + 1} de ${fotosPend.length}…`;
-    const ruta = S.sesion.user.id + "/" + nuevoId() + ".jpg";
-    const { error } = await sb.storage.from("fotos").upload(ruta, fotosPend[i].blob, { contentType: "image/jpeg" });
-    if (error) falla("No se pudo subir la foto " + (i + 1) + ". Intenta de nuevo.");
-    S.urls.set(ruta, fotosPend[i].url); ids.push(ruta);
-  }
+  const btn = $("#v-ok"), ids = [...fotosGuardadas, ...await subirPend(fotosPend, t => { btn.textContent = t; })];
   fotosGuardadas = ids; fotosPend = [];
   const id = S.edit.novedad || nuevoId(), ant = S.edit.novedad ? S.data.novedades.get(id) : null;
   const quitadas = ant && Array.isArray(ant.fotos) ? ant.fotos.filter(f => !ids.includes(f)) : [];
-  const data = { ...(ant || {}), socio: ant ? ant.socio : S.yo, titulo, detalle: $("#v-detalle").value.trim(), zona: $("#v-zona").value, gravedad: grav, estado: ant ? ant.estado || "abierta" : "abierta", fotos: ids, creado: ant && ant.creado || new Date().toISOString() };
+  const data = { ...(ant || {}), socio: ant ? ant.socio : S.yo, titulo, detalle: $("#v-detalle").value.trim(), zona: $("#v-zona").value, gravedad: grav, estado: ant ? ant.estado || "reportado" : "reportado", fotos: ids, creado: ant && ant.creado || new Date().toISOString() };
   await guardar("novedades", id, data);
   if (quitadas.length) sb.storage.from("fotos").remove(quitadas).catch(() => {});
-  cerrar("dlgNovedad"); toast(ant ? "Reporte actualizado." : "Reporte guardado."); if (data.estado !== "resuelta") S.filtroNov = "abiertas"; render();
-}); });
-
-$("#fResolver").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#x-err"), async () => {
-  const id = S.edit.resolver, n = S.data.novedades.get(id);
-  if (!n) falla("Ese reporte ya no existe.");
-  await guardar("novedades", id, { ...n, estado: "resuelta", resuelto: { socio: S.yo, fecha: hoy(), nota: $("#x-nota").value.trim() } });
-  cerrar("dlgResolver"); toast("Reporte marcado como resuelto."); render();
+  S.repSel = id; S.medSel = 0; if (abierto(data)) S.filtroNov = "abiertas";
+  cerrar("dlgNovedad"); toast(ant ? "Reporte actualizado." : "Reporte guardado."); render();
 }); });
 
 $("#fVenc").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#e-err"), async () => {
@@ -1083,13 +1253,25 @@ $("#g-lugar").addEventListener("change", ev => { const x = socios().find(q => St
   if (x && !/^Socio \d+$/.test(x.nombre)) $("#g-nombre").value = x.nombre; });
 
 $("#v-fotos").addEventListener("change", async ev => {
-  const files = [...ev.target.files]; ev.target.value = "";
+  const files = [...ev.target.files]; ev.target.value = ""; $("#v-err").textContent = "";
   for (const f of files) {
-    if (fotosGuardadas.length + fotosPend.length >= 8) { $("#v-err").textContent = "Máximo 8 fotos por reporte."; break; }
-    try { const blob = await achicar(f); fotosPend.push({ blob, url: URL.createObjectURL(blob) }); }
-    catch { $("#v-err").textContent = "No se pudo leer una de las fotos. Prueba con JPG o PNG."; }
+    if (fotosGuardadas.length + fotosPend.length >= 8) { $("#v-err").textContent = "Máximo 8 archivos por reporte."; break; }
+    try { fotosPend.push(await preparar(f)); } catch (e) { $("#v-err").textContent = e && e.msg ? e.msg : "No se pudo leer el archivo."; }
   }
   pintarPrev();
+});
+/* El cuadro para escribir avances se redibuja con la página: lo escrito se guarda aparte. */
+document.addEventListener("input", ev => { if (ev.target.id === "av-texto") S.borrador.texto = ev.target.value; });
+document.addEventListener("change", async ev => {
+  if (ev.target.id === "av-estado") S.borrador.estado = ev.target.value;
+  if (ev.target.id === "av-archivo") {
+    const files = [...ev.target.files]; ev.target.value = ""; S.borrador.err = "";
+    for (const f of files) {
+      if (avPend.length >= 6) { S.borrador.err = "Máximo 6 archivos por avance."; break; }
+      try { avPend.push(await preparar(f)); } catch (e) { S.borrador.err = e && e.msg ? e.msg : "No se pudo leer el archivo."; }
+    }
+    render();
+  }
 });
 $("#r-fini").addEventListener("change", () => { if ($("#r-ffin").value < $("#r-fini").value) $("#r-ffin").value = $("#r-fini").value; pintarOcupado(); });
 
@@ -1106,7 +1288,7 @@ async function asignarSemana(l0, quien, control) {
   if (!S.yo) { abrirLugar(); return; }
   if (control) control.disabled = true;
   try { await guardarReserva(nuevoId(), { socio: quien, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
-    toast(quien === S.yo ? "Semana marcada a tu nombre." : "Semana asignada a " + socio(quien).nombre + "."); render(); }
+    toast(quien === S.yo ? "Semana reservada a tu nombre." : "Semana asignada a " + socio(quien).nombre + "."); render(); }
   catch (e) { toast(mensajeError(e)); if (control) control.disabled = false; }
 }
 document.addEventListener("change", ev => { const sel = ev.target.closest && ev.target.closest("select.asig"); if (sel && sel.value && S.admin) asignarSemana(sel.dataset.dia, sel.value, sel); });
@@ -1128,16 +1310,36 @@ const ACC = {
   "nueva-novedad"() { abrirNovedad(null); },
   "editar-novedad"(b) { abrirNovedad(b.dataset.id); },
   "borrar-novedad"(b) { conDosPasos(b, async () => {
-    const n = S.data.novedades.get(S.edit.novedad); await borrar("novedades", S.edit.novedad);
-    if (n && Array.isArray(n.fotos) && n.fotos.length) sb.storage.from("fotos").remove(n.fotos).catch(() => {});
-    cerrar("dlgNovedad"); toast("Reporte eliminado."); }); },
+    const n = S.data.novedades.get(S.edit.novedad), archivos = [...(n && Array.isArray(n.fotos) ? n.fotos : []), ...avancesDe(S.edit.novedad).flatMap(a => a.adjuntos)];
+    await borrar("novedades", S.edit.novedad);
+    if (archivos.length) sb.storage.from("fotos").remove(archivos).catch(() => {});
+    S.repSel = null; cerrar("dlgNovedad"); toast("Reporte eliminado."); render(); }); },
+  "rep-ver"(b) { S.repSel = b.dataset.id; S.medSel = 0; render(); if (!matchMedia("(min-width:860px)").matches) scrollTo(0, 0); },
+  "rep-abrir"(b) { S.repSel = b.dataset.id; S.medSel = 0; S.filtroNov = "abiertas"; if (S.ruta !== "reportes") location.hash = "reportes"; else render(); },
+  "rep-volver"() { S.repSel = null; render(); },
+  "med-sel"(b) { S.medSel = +b.dataset.i; render(); },
+  "ver-medio"(b) { verMedio(b.dataset.p); },
+  "av-quitar-p"(b) { const f = avPend.splice(+b.dataset.i, 1)[0]; if (f) URL.revokeObjectURL(f.url); render(); },
+  async "av-guardar"(b) {
+    const id = S.repSel, n = S.data.novedades.get(id); if (!n) return;
+    if (!S.yo) { abrirLugar(); return; }
+    const texto = (S.borrador.texto || "").trim(), etapa = S.borrador.estado || n.estado, cambia = etapa !== n.estado;
+    if (!texto && !avPend.length && !cambia) { S.borrador.err = "Escribe el avance, adjunta un archivo o cambia la etapa."; render(); return; }
+    b.disabled = true; S.borrador.err = "";
+    try {
+      const adjuntos = await subirPend(avPend, t => { b.textContent = t; });
+      await guardar("avances", nuevoId(), { reporte: id, socio: S.yo, texto, estado: cambia ? etapa : null, adjuntos });
+      avPend = []; S.borrador = { rep: id, texto: "", estado: "", err: "" };
+      toast(cambia ? "Avance guardado. El reporte pasó a: " + ETAPAS[etapaI(etapa)][1] + "." : "Avance guardado."); render();
+    } catch (e) { S.borrador.err = e && e.msg ? e.msg : mensajeError(e); render(); }
+  },
+  "av-borrar"(b) { conDosPasos(b, async () => {
+    const a = S.data.avances.get(b.dataset.id); await borrar("avances", b.dataset.id);
+    if (a && a.adjuntos.length) sb.storage.from("fotos").remove(a.adjuntos).catch(() => {});
+    toast("Avance eliminado."); }); },
   "quitar-foto-p"(b) { const f = fotosPend.splice(+b.dataset.i, 1)[0]; if (f) URL.revokeObjectURL(f.url); pintarPrev(); },
   "quitar-foto-g"(b) { fotosGuardadas.splice(+b.dataset.i, 1); pintarPrev(); },
-  "ver-foto"(b) { $("#fotoG").src = b.dataset.src; abrir("dlgFoto"); },
-  resolver(b) { abrirResolver(b.dataset.id); },
-  async reabrir(b) { const n = S.data.novedades.get(b.dataset.id); if (!n) return; const c = { ...n, estado: "abierta" }; delete c.resuelto;
-    try { await guardar("novedades", b.dataset.id, c); toast("Reporte reabierto."); } catch (e) { toast(mensajeError(e)); } },
-  "filtro-nov"(b) { S.filtroNov = b.dataset.f; render(); },
+  "filtro-nov"(b) { S.filtroNov = b.dataset.f; S.repSel = null; render(); },
   "nuevo-venc"() { abrirVenc(null); },
   "editar-venc"(b) { abrirVenc(b.dataset.id); },
   "borrar-venc"(b) { conDosPasos(b, async () => { await borrar("vencimientos", S.edit.venc); cerrar("dlgVenc"); toast("Vencimiento eliminado."); }); },
@@ -1189,8 +1391,9 @@ function iniciar() {
   sb = window.supabase.createClient(CFG.url, CFG.key);
   /* La sesión queda guardada en el dispositivo: al volver a abrir el link ya se está adentro. */
   sb.auth.onAuthStateChange((evento, sesion) => { setTimeout(() => entrar(sesion), 0); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && S.sesion) cargar(); });
-  setInterval(() => { if (!document.hidden && S.sesion && !document.querySelector("dialog[open]")) cargar(); }, 60000);
+  const ocupado = () => (document.activeElement && document.activeElement.id === "av-texto") || [...document.querySelectorAll("#vista video")].some(v => !v.paused && !v.ended);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && S.sesion && !ocupado()) cargar(); });
+  setInterval(() => { if (!document.hidden && S.sesion && !document.querySelector("dialog[open]") && !ocupado()) cargar(); }, 60000);
 }
 iniciar();
 </script>
