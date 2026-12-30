@@ -426,7 +426,7 @@ fieldset{border:0;padding:0;margin:0}
 <dialog id="dlgLugar" aria-labelledby="dlgLugarT">
   <form id="fLugar" novalidate>
     <h2 id="dlgLugarT">Elige tu lugar</h2>
-    <p class="sub">Es solo la primera vez. Busca tu nombre en la lista; si no está, toma un lugar libre. Así tus reservas quedan a tu nombre y con tu color.</p>
+    <p class="sub">Es solo la primera vez. Elige solo tu propio nombre: tus reservas quedan a ese nombre y con ese color.</p>
     <div class="campo"><label for="g-lugar">¿Quién eres?</label><select id="g-lugar"></select></div>
     <div class="campo"><label for="g-nombre">Tu nombre, como quieres que aparezca</label><input id="g-nombre" maxlength="40" autocomplete="given-name"></div>
     <div id="g-claveW" style="display:contents">
@@ -634,7 +634,7 @@ const GRAV = {
 /* ---------- Estado ---------- */
 const S = {
   ruta: "inicio", yo: null, mes: hoy().slice(0, 7), filtroNov: "abiertas", periodo: "todo", edit: {},
-  sesion: null, admin: false, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
+  sesion: null, admin: false, op: false, estado: "cargando", errorTxt: "", urls: new Map(), urlsT: Date.now(),
   repSel: null, medSel: 0, borrador: { rep: null, texto: "", estado: "", err: "" }, sinSeguimiento: false,
   data: { socios: new Map(), reservas: new Map(), novedades: new Map(), avances: new Map(), vencimientos: new Map() }
 };
@@ -649,8 +649,11 @@ function socios() {
   });
 }
 const MANT = { id: "mant", nombre: "Mantención", n: 0 };
-const socio = id => id === "mant" ? MANT : socios().find(s => s.id === id) || { id: null, nombre: "Sin nombre", n: 0 };
-const cs = s => s.n ? `--c:var(--s${s.n})` : "--c:var(--ink-2)";
+/* El administrador del helicóptero entra a la página pero no es socio: ocupa el lugar 9 y solo pone mantenciones. */
+const operadores = () => [...S.data.socios].filter(([, d]) => d.rol === "operador")
+  .map(([id, d]) => ({ id, nombre: String(d.nombre || "Administrador").trim().slice(0, 40), n: nDe(id), libre: !d.user_id }));
+const socio = id => id === "mant" ? MANT : [...socios(), ...operadores()].find(s => s.id === id) || { id: null, nombre: "Sin nombre", n: 0 };
+const cs = s => s.n && s.n <= 8 ? `--c:var(--s${s.n})` : "--c:var(--ink-2)";
 function lista(col, ok) { return [...S.data[col]].map(([id, d]) => ({ id, ...d })).filter(ok); }
 const reservas = () => lista("reservas", r => RE_DT.test(r.ini) && RE_DT.test(r.fin) && r.fin > r.ini).sort((a, b) => a.ini < b.ini ? -1 : 1);
 const novedades = () => lista("novedades", n => typeof n.titulo === "string").sort((a, b) => String(b.creado) < String(a.creado) ? -1 : 1);
@@ -716,7 +719,7 @@ async function cargarYa() {
     const err = a.error || b.error || c.error || d.error;
     if (err) throw err;
     if (!S.sesion) return;
-    S.data.socios = new Map(a.data.map(r => ["s" + r.n, { nombre: r.nombre, user_id: r.user_id }]));
+    S.data.socios = new Map(a.data.map(r => ["s" + r.n, { nombre: r.nombre, user_id: r.user_id, rol: r.rol || "socio" }]));
     S.data.reservas = new Map(b.data.map(r => [r.id, DE_FILA.reservas(r)]));
     S.data.novedades = new Map(c.data.map(r => [r.id, DE_FILA.novedades(r)]));
     S.data.vencimientos = new Map(d.data.map(r => [r.id, DE_FILA.vencimientos(r)]));
@@ -725,7 +728,7 @@ async function cargarYa() {
     S.data.avances = new Map((e.error ? [] : e.data).map(r => [r.id, DE_FILA.avances(r)]));
     const mio = a.data.find(r => r.user_id === S.sesion.user.id);
     S.yo = mio ? "s" + mio.n : null;
-    S.admin = !!(mio && mio.admin === true);
+    S.admin = !!(mio && mio.admin === true); S.op = !!(mio && mio.rol === "operador");
     S.estado = "ok"; S.errorTxt = ""; render();
     firmarFotos();
     if (!S.yo && !document.querySelector("dialog[open]")) abrirLugar();
@@ -815,7 +818,7 @@ function mesHTML() {
     </div>
     <div class="mes">${DIAS.map(d => `<div class="mes-h">${d}</div>`).join("")}${celdas}</div>
     <div class="leyenda">${socios().map(s => `<span><i class="punto" style="${cs(s)}"></i>${esc(s.nombre)}</span>`).join("")}<span><i class="punto"></i>Mantención</span></div>
-    <p class="sub">Toca un día para reservar hora o ver quién lo tiene. Las horas son en hora de Chile continental.</p>
+    <p class="sub">Toca un día para reservar ${S.op ? "mantención" : "hora"} o ver quién lo tiene. Las horas son en hora de Chile continental.</p>
   </section>`;
 }
 
@@ -826,7 +829,7 @@ function vInicio() {
   const ab = novedades().filter(abierto).slice(0, 4);
   const libres = V.sem.filter(s => !s.l.length).length, mias = V.sem.filter(s => s.duena && s.duena.socio === S.yo);
   return `<div class="acciones">
-    <button class="btn pri" type="button" data-act="nueva-reserva">Reservar hora</button>
+    <button class="btn pri" type="button" data-act="nueva-reserva">${S.op ? "Reservar mantención" : "Reservar hora"}</button>
     <button class="btn" type="button" data-act="nueva-novedad">Reportar</button>
   </div>
   ${mesHTML()}
@@ -835,9 +838,9 @@ function vInicio() {
       ${prox.length ? `<div class="filas">${prox.map(filaReserva).join("")}</div>` : `<p class="vacio">No hay reservas próximas. El helicóptero está libre.</p>`}
     </section>
     <div class="col-d">
-      <section class="card"><div class="card-h"><h2>Verano ${V.y}</h2><a class="link" href="#verano">Reservar mi semana</a></div>
+      <section class="card"><div class="card-h"><h2>Verano ${V.y}</h2><a class="link" href="#verano">${S.op ? "Ver semanas" : "Reservar mi semana"}</a></div>
         <p><span class="num" style="font-size:22px;font-weight:700">${libres}</span> de ${V.sem.length} semanas de enero y febrero siguen libres.</p>
-        <p class="sub">${mias.length ? "Tu semana: " + esc(mias.map(s => rangoDias(s.l0, s.l6)).join(", ")) + "." : S.yo ? "Todavía no reservas tu semana." : "Elige tu lugar y reserva tu semana."}</p>
+        <p class="sub">${S.op ? "Las semanas son de los socios." : mias.length ? "Tu semana: " + esc(mias.map(s => rangoDias(s.l0, s.l6)).join(", ")) + "." : S.yo ? "Todavía no reservas tu semana." : "Elige tu lugar y reserva tu semana."}</p>
       </section>
       <section class="card"><div class="card-h"><h2>Reportes abiertos</h2><a class="link" href="#reportes">Ver todos</a></div>
         ${ab.length ? `<div class="filas">${ab.map(n => `<button class="fila" type="button" data-act="rep-abrir" data-id="${esc(n.id)}" style="grid-template-columns:1fr auto"><span><b>${n.numero ? "#" + n.numero + " · " : ""}${esc(n.titulo)}</b><br><span class="cuando">${esc(n.zona || "")} · ${esc(socio(n.socio).nombre)} · ${ETAPAS[etapaI(n.estado)][1]}</span></span>${sevHTML(n.gravedad)}</button>`).join("")}</div>`
@@ -872,7 +875,7 @@ function vVerano() {
     } else {
       cls = "libre"; voz = "libre";
       dentro = `<span class="n">Libre</span>`;
-      der = `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Reservar semana</button>`
+      der = (S.op ? "" : `<button class="btn chico pri" type="button" data-act="marcar-semana" data-dia="${w.l0}">Reservar semana</button>`)
         + (S.admin ? `<select class="asig" data-dia="${w.l0}" aria-label="Asignar la semana del ${esc(rango)} a un socio"><option value="">Asignar a…</option>${ss.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join("")}</select>` : "");
     }
     return `<div class="vsem" role="group" aria-label="Semana del ${esc(rango)}: ${esc(voz)}"><div class="vnums" aria-hidden="true">${nums}</div>
@@ -885,7 +888,7 @@ function vVerano() {
     return `<div class="quien-r"><i class="punto" style="${cs(s)}"></i><b>${esc(s.nombre)}${s.id === S.yo ? ' <span class="tag mia">Tú</span>' : ""}</b><span class="s">${sem.length ? sem.map(w => rangoDias(w.l0, w.l6)).join(" · ") : "sin semana"}</span></div>`; }).join("");
   return `<div class="sec-h"><h2>Verano ${V.y}</h2></div>
   <div class="vres"><span><b>${asignadas} de ${V.sem.length}</b> semanas asignadas.</span>${libres.length ? `<span>Libres:</span>${libres.map(w => `<span class="libre-chip">${rangoDias(w.l0, w.l6)}</span>`).join("")}` : "<span>No queda ninguna libre.</span>"}</div>
-  <p class="nota">Enero y febrero se reparten por semanas completas, de lunes a domingo. Para reservar una semana libre, toca «Reservar semana»; queda bloqueada en el calendario para todos. En tu semana puedes indicar el lugar donde va a estar el helicóptero.</p>
+  <p class="nota">Enero y febrero se reparten entre los socios por semanas completas, de lunes a domingo.${S.op ? "" : " Para reservar una semana libre, toca «Reservar semana»; queda bloqueada en el calendario para todos. En tu semana puedes indicar el lugar donde va a estar el helicóptero."}</p>
   <div class="vmeses">${mes(0, "Enero", V.sem.filter(w => w.l0 < feb1))}${mes(1, "Febrero", V.sem.filter(w => w.l0 >= feb1))}</div>
   <section class="card"><div class="card-h"><h2>Quién tiene qué</h2></div><div class="quienes">${quienes}</div></section>`;
 }
@@ -1004,7 +1007,8 @@ function vDatos() {
   </div>
   <div class="grid g2">
     <section class="card"><div class="card-h"><h2>Socios</h2><span class="sub">Somos 8</span></div>
-      <div class="socios-l">${ss.map(s => `<div class="socio-r"><i class="punto" style="${cs(s)}"></i><span class="nm">${esc(s.nombre)}</span>${s.id === S.yo ? '<span class="tag mia">Tú</span>' : s.libre ? '<span class="sub">aún no entra</span>' : ""}${s.id === S.yo || S.admin ? `<button class="link" type="button" data-act="renombrar" data-id="${s.id}" style="font-size:13px;font-weight:400">Cambiar nombre</button>` : ""}</div>`).join("")}</div></section>
+      <div class="socios-l">${ss.map(s => `<div class="socio-r"><i class="punto" style="${cs(s)}"></i><span class="nm">${esc(s.nombre)}</span>${s.id === S.yo ? '<span class="tag mia">Tú</span>' : s.libre ? '<span class="sub">aún no entra</span>' : ""}${s.id === S.yo || S.admin ? `<button class="link" type="button" data-act="renombrar" data-id="${s.id}" style="font-size:13px;font-weight:400">Cambiar nombre</button>` : ""}</div>`).join("")}</div>
+      ${operadores().map(o => `<div class="socio-r"><i class="punto" style="${cs(o)}"></i><span class="nm">${esc(o.nombre)}</span><span class="sub">Administra el helicóptero</span>${o.id === S.yo ? '<span class="tag mia">Tú</span>' : ""}${o.id === S.yo || S.admin ? `<button class="link" type="button" data-act="renombrar" data-id="${o.id}" style="font-size:13px;font-weight:400">Cambiar nombre</button>` : ""}</div>`).join("")}</section>
     <section class="card"><div class="card-h"><h2>Ficha del CC-AIA</h2></div>
       <dl class="ficha" style="margin:0">
         <div><dt>Modelo</dt><dd>Robinson R44 Raven II</dd></div>
@@ -1045,7 +1049,7 @@ const cerrar = id => { const d = $("#" + id); if (d.open) d.close(); };
 function toast(t) { const e = $("#toast"); e.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => e.textContent = "", 4500); }
 function pintarCuenta() {
   const yo = S.yo ? socio(S.yo) : null;
-  $("#cuentaInfo").innerHTML = `<div class="socio-r"><i class="punto" style="${yo ? cs(yo) : ""}"></i><span class="nm">${esc(yo ? yo.nombre : "Sin lugar todavía")}</span>${S.admin ? '<span class="tag mia">Administrador</span>' : ""}</div><p class="sub" style="margin-top:8px">${esc(S.sesion && S.sesion.user.email || "")}</p>`;
+  $("#cuentaInfo").innerHTML = `<div class="socio-r"><i class="punto" style="${yo ? cs(yo) : ""}"></i><span class="nm">${esc(yo ? yo.nombre : "Sin lugar todavía")}</span>${S.admin ? '<span class="tag mia">Administrador de la página</span>' : S.op ? '<span class="tag mia">Administra el helicóptero</span>' : ""}</div><p class="sub" style="margin-top:8px">${esc(S.sesion && S.sesion.user.email || "")}</p>`;
 }
 /* En el primer ingreso se exige cambiar la contraseña inicial. Se anota en el aparato que ya se hizo,
    por si el lugar elegido se lo llevó otro socio y hay que elegir de nuevo. */
@@ -1065,7 +1069,7 @@ function abrirLugar() {
   if (!$("#dlgLugar").open) { $("#g-clave").value = ""; $("#g-clave2").value = ""; }
   const libres = socios().filter(s => s.libre);
   const antes = $("#g-lugar").value;
-  $("#g-lugar").innerHTML = `<option value="">Elige…</option>` + libres.map(s => `<option value="${s.n}">${esc(s.nombre)}</option>`).join("");
+  $("#g-lugar").innerHTML = `<option value="">Elige…</option>` + libres.map(s => `<option value="${s.n}">${esc(s.nombre)}</option>`).join("") + `<option value="no">Mi nombre no está en la lista</option>`;
   if (libres.some(s => String(s.n) === antes)) $("#g-lugar").value = antes;
   $("#g-err").textContent = libres.length ? "" : "Los 8 lugares ya están tomados. Habla con el administrador.";
   abrir("dlgLugar");
@@ -1082,13 +1086,13 @@ function abrirReserva(id, pre = {}) {
   const r = id ? S.data.reservas.get(id) : null; S.edit.reserva = id || null;
   if (!r && !S.yo) { abrirLugar(); return; }
   const mia = !r || r.socio === S.yo || r.socio === "mant" || S.admin, yo = S.yo ? socio(S.yo) : null, sel = $("#r-socio");
-  $("#dlgReservaT").textContent = !r ? "Reservar hora" : mia ? "Editar reserva" : "Reserva de " + socio(r.socio).nombre;
+  $("#dlgReservaT").textContent = !r ? (S.op ? "Reservar mantención" : "Reservar hora") : mia ? "Editar reserva" : "Reserva de " + socio(r.socio).nombre;
   $("#r-ok").textContent = r ? "Guardar cambios" : "Guardar reserva";
   $("#r-ok").hidden = !mia; $("#r-del").hidden = !r || !mia; $("#r-err").textContent = "";
   sel.innerHTML = !mia ? `<option value="${esc(r.socio)}">${esc(socio(r.socio).nombre)}</option>`
-    : (S.admin ? socios().map(x => `<option value="${x.id}">${esc(x.nombre)}${x.id === S.yo ? " (yo)" : ""}</option>`).join("") : yo ? `<option value="${yo.id}">${esc(yo.nombre)} (yo)</option>` : "")
+    : (S.admin ? socios().map(x => `<option value="${x.id}">${esc(x.nombre)}${x.id === S.yo ? " (yo)" : ""}</option>`).join("") : yo && !S.op ? `<option value="${yo.id}">${esc(yo.nombre)} (yo)</option>` : "")
       + `<option value="mant">Mantención (helicóptero no disponible)</option>`;
-  sel.value = r ? r.socio : yo ? yo.id : "mant";
+  sel.value = r ? r.socio : yo && !S.op ? yo.id : "mant";
   ["r-socio", "r-fini", "r-hini", "r-ffin", "r-hfin", "r-motivo", "r-notas"].forEach(k => $("#" + k).disabled = !mia);
   const dia = pre.dia || hoy();
   $("#r-fini").value = r ? r.ini.slice(0, 10) : dia; $("#r-hini").value = r ? fHora(r.ini) : "10:00";
@@ -1255,6 +1259,7 @@ $("#fLogin").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.t
 
 $("#fLugar").addEventListener("submit", ev => { ev.preventDefault(); enviar(ev.target, $("#g-err"), async () => {
   const n = +$("#g-lugar").value, nombre = $("#g-nombre").value.trim();
+  if ($("#g-lugar").value === "no") falla("No elijas el nombre de otra persona. Avísale a Pablo para que agregue tu acceso y vuelve a entrar.");
   if (!n) falla(socios().some(x => x.libre) ? "Elige tu nombre en la lista." : "No quedan lugares libres. Habla con el administrador.");
   if (!nombre) falla("Escribe tu nombre.");
   if (!claveLista()) {
@@ -1322,6 +1327,7 @@ async function conDosPasos(btn, fn) {
 }
 async function asignarSemana(l0, quien, control) {
   if (!S.yo) { abrirLugar(); return; }
+  if (S.op) return;
   if (control) control.disabled = true;
   try { const id = nuevoId();
     await guardarReserva(id, { socio: quien, ini: l0 + "T00:00", fin: iso(addDays(parseD(l0), 7)) + "T00:00", tipo: "verano", motivo: "Semana de verano", notas: "", creado: new Date().toISOString() });
@@ -1413,7 +1419,7 @@ function entrar(sesion) {
   const antes = S.sesion && S.sesion.user.id, ahoraId = sesion && sesion.user ? sesion.user.id : null;
   S.sesion = ahoraId ? sesion : null;
   if (!S.sesion) {
-    S.yo = null; S.admin = false; S.estado = "cargando"; S.urls = new Map();
+    S.yo = null; S.admin = false; S.op = false; S.estado = "cargando"; S.urls = new Map();
     $("#l-clave").value = "";
     for (const k in S.data) S.data[k] = new Map();
     document.querySelectorAll("dialog[open]").forEach(d => d.close());
